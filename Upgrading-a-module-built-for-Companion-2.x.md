@@ -61,9 +61,9 @@ The following properties can be removed:
 
 Note: some of these are standard npm properties, but they are no longer necessary and are defined in the manifest.json
 
-If you have a `postinstall` script defined to build your module, that can now be removed.
+If you have a `postinstall` script defined to build your module, that should now be removed.
 
-If you are using typescript, you can now move any `@types/*` packages from dependencies to devDependencies, but this is not required. Also the build script can be changed from `npx rimraf dist && npx typescript@~4.5 -p tsconfig.build.json` to `rimraf dist && yarn build:main`.
+If you are using typescript, you can move any `@types/*` packages from dependencies to devDependencies, but this is not required. The build script should be changed from `npx rimraf dist && npx typescript@~4.5 -p tsconfig.build.json` to `rimraf dist && yarn build:main`.
 
 #### 4) Prepare to update your code
 
@@ -96,9 +96,9 @@ Tip: While you are making these changes, does the value of `name` still make sen
 Some changes to `options` may be required, but we shall cover those in a later step, as the same changes will need to be done for feedbacks and config_fields.
 
 If you aren't already aware, there are some other properties you can implement if you need then.
-You can find the typescript definitions as well as desciptions of each property you can set [here](https://github.com/bitfocus/companion/blob/develop/module-base/src/module-api/action.ts). Do let us know if anything needs more explanation/clarification.
+You can find the typescript definitions as well as desciptions of each property you can set [here](https://github.com/bitfocus/companion-module-base/blob/main/src/module-api/action.ts). Do let us know if anything needs more explanation/clarification.
 
-The `callback` property is the only way for an action to be executed. In previous versions it was possible to do this by implementing the `action()` function in the main class too. We found that using this callback made modules more maintainable as the logic for an action was better grouped together.
+The `callback` property is the only way for an action to be executed. In previous versions it was possible to do this by implementing the `action()` function in the main class too. We found that using this callback made modules more maintainable as everything for an action was better grouped together, especially when the other methods are implemented.
 If you need help figuring out how to convert your code from the old `action` method to these callbacks then reach out on slack.
 
 The parameters supplied to the `callback` or `action` function have been restructured too:
@@ -133,9 +133,9 @@ Tip: While you are making these changes, does the value of `name` still make sen
 Some changes to `options` may be required, but we shall cover those in a later step, as the same changes will need to be done for feedbacks and config_fields.
 
 If you aren't already aware, there are some other properties you can implement if you need then.
-You can find the typescript definitions as well as desciptions of each property you can set [here](https://github.com/bitfocus/companion/blob/develop/module-base/src/module-api/feedback.ts). Do let us know if anything needs more explanation/clarification.
+You can find the typescript definitions as well as desciptions of each property you can set [here](https://github.com/bitfocus/companion-module-base/blob/main/src/module-api/feedback.ts). Do let us know if anything needs more explanation/clarification.
 
-The `callback` property is the only way for an feedback to be checked. In previous versions it was possible to do this by implementing the `feedback()` function in the main class too. We found that using this callback made modules more maintainable as the logic for an feedback was better grouped together.
+The `callback` property is the only way for an feedback to be checked. In previous versions it was possible to do this by implementing the `feedback()` function in the main class too. We found that using this callback made modules more maintainable as everything for a feedback was better grouped together, especially when the other methods are implemented.
 If you need help figuring out how to convert your code from the old `feedback` method to these callbacks then reach out on slack.
 
 The parameters supplied to the `callback` or `feedback` function have been restructured too:
@@ -294,7 +294,7 @@ Tip: Make sure you don't change the id fields, or it won't track the changes!
 
 The config object is the same as you receive in the module, and is the same as before.
 
-You can check the structure of the action and feedback objects [here](https://github.com/bitfocus/companion/blob/develop/module-base/src/module-api/upgrade.ts). This is harder to document the changes, and upgrade scripts are not that widely used.
+You can check the structure of the action and feedback objects [here](https://github.com/bitfocus/companion-module-base/blob/main/src/module-api/upgrade.ts). This is harder to document the changes, and upgrade scripts are not that widely used.
 
 Finally, these are no longer provided via the static method. They will be passed into a function call later described later on. We suggest making them an array outside of the class that can be used later on.
 
@@ -381,6 +381,10 @@ It is time to take a break, as next we shall be running and testing it.
 
 #### xx) Run it and debug!
 
+#### xx) Follow up: Setting up code formatting
+
+#### xx) Follow up: Setting up code linting
+
 #### xx) Follow up: Could any feedbacks be converted to booleans?
 
 #### xx) Follow up: Would you benefit from the subscribe/unsubscribe callbacks?
@@ -389,6 +393,6 @@ It is time to take a break, as next we shall be running and testing it.
 
 #### xx) Thoughts/Feedback
 
-Have any thoughts/feedback on this process? Anything in the docs that should be improved?
+Have any thoughts/feedback on this process? Anything in the docs that should be improved? Do [let us know](https://github.com/bitfocus/companion-module-base/issues), we are interested in your feedback! 
 
-Do let us know, we are interested in your feedback! We appreciate that this up
+We appreciate that this update is throwing a lot of changes at you, but changes of this scale are a rare occurance and shouldn't be necessary to repeat for at least another 5 years.
