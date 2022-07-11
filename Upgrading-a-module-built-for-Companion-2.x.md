@@ -379,9 +379,30 @@ Congratulations. You have now converted all of your code!
 
 It is time to take a break, as next we shall be running and testing it.
 
-#### xx) Run it and debug!
+#### 12) Run it and debug!
+
+Startup companion, and make sure you have it setup so that it will find your custom module.
+
+If all went well, then your module will run and connect to your device.
+
+If it does not, hopefully you can figure out what has broken. There are too many possibilities for us to document here, but we can try to document some common issues.
+
+Once it is running, make sure to test every action, feedback, variable and preset. It is very easy to make a mistake during the upgrading process. Whatever bugs you find now means less to be found by other users.
+
+When you are happy with it being stable enough for others to test, let us know and we shall include it in the beta builds.
+
+#### xx) Distribution of your module
+
+If your module makes use of any native libraries (they have a component written in c++), such as `sharp` or `node-hid`, then unfortonately you must pause here for now. We have not yet looked into how we can best handle modules like this. 
+
+For everyone else, you can run `yarn companion-module-build` to produce a `pkg.tgz`. This file contains everything a user needs to be able to run your module. A `tgz` file is like a `zip` file, but different encoding. You can extract it into an appropriate folder and companion will be able to load it in.  
+In a future release of companion, we expect to add a way to import those files into companion so that users can get individual module updates. We don't want to rush this, so have decided to leave it out of the initial 3.0 release.
 
 #### xx) Follow up: Setting up code formatting
+
+We recommend setting up code formatting for your module. This helps with the readability of code. It is completely optional.
+
+We use prettier to format the Companion code, and you can do the same. `@companion-module/tools` provides a config preset that you can use, but you are also welcome to use your own or a different tool. Be aware that by using a different tool, it will be harder for contributors to format any contr
 
 #### xx) Follow up: Setting up code linting
 
