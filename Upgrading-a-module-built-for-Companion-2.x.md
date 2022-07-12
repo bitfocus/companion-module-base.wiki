@@ -22,7 +22,7 @@ You can now clone or move or existing clone into the folder you specified for de
 
 To help with this new flow, any files you previously imported from companion itself (eg '../../../instance_skel') have been rewritten and are now located in a dedicated npm package. And there is a second package which provides some tooling to help with packaging your module for distribution.
 
-You can add these to your module by running `yarn add @companion-module/base -T` and `yarn add @companion-module/tools`
+You can add these to your module by running `yarn add @companion-module/base -T` and `yarn add --dev @companion-module/tools`
 
 Note: We recommend `@companion-module/base` to be installed as `~1.0` rather than `^1.0.0` as the version of this will dictate the versions of companion your module is compatible with. Read the documentation on module versioning if you want more details.
 
@@ -65,6 +65,8 @@ If you have a `postinstall` script defined to build your module, that should now
 
 If you are using typescript, you can move any `@types/*` packages from dependencies to devDependencies, but this is not required. The build script should be changed from `npx rimraf dist && npx typescript@~4.5 -p tsconfig.build.json` to `rimraf dist && yarn build:main`.
 
+As this is quite a large change, we should update the version number too. To make the size of the change here clear, we should increment the first number in the version. For example, `1.5.11` should become `2.0.0` or `3.0.1` should become `4.0.0`. This classes it as a breaking change. Make sure to change the number in package.json, as that is the master location for that. You can read more about module versioning on the wiki.
+
 #### 4) Prepare to update your code
 
 You are now ready to begin updating your code. Many properties and methods have been renamed, so this can take some time in larger modules. But the hope is that it provides a much more consistent and easier to understand api than before.
@@ -80,6 +82,8 @@ If you are ever unsure on how something should look, we recommend looking at the
 - TODO
 
 Advanced users: You are now able to make your module be ESM if you wish. It is completely optional and should require no special configuration for companion.
+
+Finally, look through your code and make sure that any dependencies you use are defined in your `package.json`. Many modules have been accidentally using the dependencies that companion defined, but in this new structure that is not possible. You may need to spend some time updating your code to work with the latest version of a library, but this is a good idea to do every now and then anyway.
 
 #### 5) Update your actions
 
@@ -402,7 +406,19 @@ In a future release of companion, we expect to add a way to import those files i
 
 We recommend setting up code formatting for your module. This helps with the readability of code. It is completely optional.
 
-We use prettier to format the Companion code, and you can do the same. `@companion-module/tools` provides a config preset that you can use, but you are also welcome to use your own or a different tool. Be aware that by using a different tool, it will be harder for contributors to format any contr
+We use prettier to format the Companion code, and you can do the same. `@companion-module/tools` provides a config preset that you can use, but you are also welcome to use your own or a different tool. Be aware that by using a different tool, it will be harder for contributors to format any contributions.
+
+To configure your module for prettier, add the line `"prettier": "@companion-module/tools/.prettierrc.json",` to your package.json.
+You should also add `"format": "prettier -w ."` to the `scripts` block, so that you can run `yarn format` to format all the code
+
+We recommend adding a `.prettierignore` file too, containing:
+```
+package.json
+pkg
+```
+You can list other files/folders here that should be ignores. We want to ignore package.json as prettier and yarn disagree on how it should be formatted.
+
+Tip: If you use vscode, you can install the prettier plugin, and enable 'format on save'. This means you never have to worry about triggering a format as it will be done for you! Many other code editors will have similar plugins available.
 
 #### xx) Follow up: Setting up code linting
 
