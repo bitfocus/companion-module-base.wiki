@@ -73,7 +73,7 @@ You are now ready to begin updating your code. Many properties and methods have 
 
 Because of the amount of changes, we recommend following our steps for what to do, then to test and debug it at the very end. If you attempt to run it part way through it will most likely produce weird errors or constantly crash.
 
-Before we begin, it is recommended that you ensure you have some understanding of async & Promises in nodejs. Previously the api was very synchronous, due to everything sharing a single thread, but many methods are now asynchronous as each instance of your module is run in its own thread. It is important that you do not leave any promises 'floating', because if you do then if one of them errors it will crash your module.
+Before we begin, it is recommended that you ensure you have some understanding of async & Promises in nodejs. Previously the api was very synchronous, due to everything sharing a single thread, but some methods are now asynchronous as each instance of your module is run in its own thread. It is important to understand how to use promises, as you will need that to get any values from companion, and any promises left 'floating' will crash your module.
 
 TODO - write more about async or find some good tutorials/docs/examples
 
@@ -343,8 +343,7 @@ The method `destroy` is expected to return a Promise and should also be marked a
 
 If you have a method called `action` or `feedback` still, make sure it has been migrated fully in the earlier steps, then remove it as it will no longer be called.
 
-Some other methods provided by companion have been changed. All methods except those which say below return a Promise that should be awaited apropriately.
-
+Some other methods provided by companion have been changed.  
 Any where the name starts with an underscore must not be used as they are internal methods that will change without notice.
 
 - The static method `CreateConvertToBooleanFeedbackUpgradeScript` has been removed and can be imported from `@companion-module/base` instead
@@ -353,7 +352,7 @@ Any where the name starts with an underscore must not be used as they are intern
 - The method `setPresetDefinitions` now expects an object of presets, as explained earlier
 - The method `setVariables` has been renamed to `setVariableValues`, as explained earlier
 - The method `setVariable` has been removed, as explained earlier
-- The method `getVariable` has been renamed to `getVariableValue`. Note that this method does not return a promise
+- The method `getVariable` has been renamed to `getVariableValue`.
 - The method `checkFeedbacks` now accepts multiple feedbacks to check. eg `this.checkFeedbacks('one', 'two, 'three')`
 - The method `parseVariables` has been renamed to `parseVariablesInString`. Note that this method returns a promise instead of accepting a callback.
 - The method `getAllFeedbacks` has been removed, with no replacement
@@ -420,7 +419,48 @@ You can list other files/folders here that should be ignores. We want to ignore 
 
 Tip: If you use vscode, you can install the prettier plugin, and enable 'format on save'. This means you never have to worry about triggering a format as it will be done for you! Many other code editors will have similar plugins available.
 
+#### xx) Follow up: Typescript config
+
+We provide some typescript config presets that you can use. These are configured for what we believe to be best practise, but they can be configured to be too strict for some.
+Your full tsconfig.json could be setup as:
+```json
+{
+	"extends": "@companion-module/tools/tsconfig/node14/recommended",
+	"include": ["src/**/*.ts"],
+	"exclude": ["node_modules/**", "src/**/*spec.ts", "src/**/__tests__/*", "src/**/__mocks__/*"],
+	"compilerOptions": {
+		"outDir": "./dist",
+		"baseUrl": "./",
+		"paths": {
+			"*": ["./node_modules/*"],
+		}
+	}
+}
+```
+You are free to override properties as you wish, this is only our recommendation after all.
+
+If you have any suggestions on changes to make to this base tsconfig, do [open an issue](https://github.com/bitfocus/companion-module-tools/issues) to let us know. We hope to collect some alteranate presets along with recommended.
+
 #### xx) Follow up: Setting up code linting
+
+We recommend using eslint to lint your code. This can find some easily overlooked but common bugs in your code, among other things.
+
+To configure it, create a file called `.eslintrc.cjs` with the contents:
+```js
+module.exports = {
+	extends: './node_modules/@companion-module/tools/eslint/main.cjs',
+}
+```
+and to the `scripts` block in your `package.json` add:
+```js
+"lint:raw": "eslint --ext .ts --ext .js --ignore-pattern dist --ignore-pattern pkg",
+"lint": "yarn lint:raw ."
+```
+
+You can now run `yarn lint` and see any linter errors. If you need any help understanding the errors or warnings you are given, the eslint docs are really helpful.
+You are free to override any rules you wish in your `.eslintrc.cjs`, these steps will give you our recommended (and rather strict) configuration preset.
+
+Tip: You can set it up so that git runs the linter when you make a commit, so you can be sure that only good code is committed. Take a look at xxxxx for an example of how to setup husky & lint-staged to achieve this.
 
 #### xx) Follow up: Could any feedbacks be converted to booleans?
 
