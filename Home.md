@@ -41,6 +41,8 @@ TODO - we should recommend a free git gui tool
 
 Once you have the companion launcher open, click the cog in the top right. This will reveal a 'Developer modules path' field. Use this to select the `companion-module-dev` folder you created earlier.
 
+![Launcher window](images/launcher-developer-mode.png)
+
 Companion will now load in any modules it finds from that folder when starting.
 
 ### 5) Start working on your module
