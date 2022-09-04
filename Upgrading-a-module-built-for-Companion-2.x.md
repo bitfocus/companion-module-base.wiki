@@ -190,6 +190,12 @@ If your preset is a 'step' type (or latching), then the following also applies:
 
 The options/input fields available to use as options for actions and feedbacks, as well as for your config fields has changed a little.
 
+There may be additional new properties not listed here. You can check [the docs](Input-Field-Types) for full details on the available input fields.
+
+##### common changes
+
+The optional `isVisible` function has changed, its parameter is now the options object for the action/feedback, not the whole action/feedback object
+
 ##### text
 
 The `text` type has been renamed to `static-text`
