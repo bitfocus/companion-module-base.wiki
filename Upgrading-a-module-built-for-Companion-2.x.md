@@ -437,9 +437,12 @@ When you are happy with it being stable enough for others to test, let us know a
 
 #### 14) Feedback
 
-If you have any feedback on how this process went then either send a message in slack or open an issue on [Github](https://github.com/bitfocus/companion-module-base/issues) to let us know. We won't be able to cater to everything you dislike about the changes, as other modules are already using these new apis, but perhaps we can make the transition smoother?
+Have any thoughts/feedback on this process? Anything in the docs that should be improved? Do [let us know](https://github.com/bitfocus/companion-module-base/issues), we are interested in your feedback!  
+We won't be able to cater to everything you dislike about the changes, as other modules are already using these new apis, but perhaps we can make the transition smoother?
 
 Have an idea of a new connection helper that would be beneficical to you? Or have some utility code that you are copying into multiple modules? We are interested to hear this. We are happy to add more to `@companion-module/base` if it will be useful to many modules and is unlikely to result in breaking changes.
+
+We appreciate that this update is throwing a lot of changes at you, but changes of this scale are a rare occurance and shouldn't be necessary to repeat for at least another 5 years.
 
 #### xx) Distribution of your module
 
@@ -509,14 +512,10 @@ You are free to override any rules you wish in your `.eslintrc.cjs`, these steps
 
 Tip: You can set it up so that git runs the linter when you make a commit, so you can be sure that only good code is committed. Take a look at xxxxx for an example of how to setup husky & lint-staged to achieve this.
 
+If you have any suggestions on changes to make to this eslint config, do [open an issue](https://github.com/bitfocus/companion-module-tools/issues) to let us know. We hope that this set of rules will evolve over time based on what is and isnt useful to module developers.
+
 #### xx) Follow up: Could any feedbacks be converted to booleans?
 
 #### xx) Follow up: Would you benefit from the subscribe/unsubscribe callbacks?
 
 #### xx) Follow up: Would any actions/feedbacks benefit from the learn callback?
-
-#### xx) Thoughts/Feedback
-
-Have any thoughts/feedback on this process? Anything in the docs that should be improved? Do [let us know](https://github.com/bitfocus/companion-module-base/issues), we are interested in your feedback! 
-
-We appreciate that this update is throwing a lot of changes at you, but changes of this scale are a rare occurance and shouldn't be necessary to repeat for at least another 5 years.
