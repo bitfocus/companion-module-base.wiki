@@ -302,7 +302,48 @@ You can check the structure of the action and feedback objects [here](https://gi
 
 Finally, these are no longer provided via the static method. They will be passed into a function call later described later on. We suggest making them an array outside of the class that can be used later on.
 
-#### 11) Updating your main class
+#### 11) Updating any uses of the TCP/UDP/Telnet helpers
+
+If you are importing the old socket helpers, you will need to make some changes to handle some changes that have been made to them.
+
+##### UDP
+
+This should be imported as `UDPHelper` from `@companion-module/base` instead of the old path.
+
+Most usage of the class is the same, only the differences are documented:
+
+* The `addMembership` method has been removed. It was previously broken and appeared unused by any module. If you have need for it, it can be reimplemented
+* The `send` method no longer accepts a callback. Instead it returns a promise that must be handled. 
+* The `status_change` event emits different statuses, to match how they have changed elsewhere. It now emits `'ok' | 'unknown_error'`
+* There are some new readonly properties added: `isDestroyed`
+* Any previously visible class members have been hidden. If you rely on any, let us know and we shall look at extending the wrapper or making things public again
+
+##### TCP
+
+This should be imported as `TCPHelper` from `@companion-module/base` instead of the old path.
+
+Most usage of the class is the same, only the differences are documented:
+
+* The `send` method no longer accepts a callback. Instead it returns a promise that must be handled. 
+* The `status_change` event emits different statuses, to match how they have changed elsewhere. It now emits `'ok' | 'connecting' | 'disconnected' | 'unknown_error'`
+* There are some new readonly properties added: `isConnected`, `isConnecting` and `isDestroyed`
+* The `write` and `send` methods have been combined into a single `send` method. Behaviour is the same, just the name has changed
+* Any previously visible class members have been hidden. If you rely on any, let us know and we shall look at extending the wrapper or making things public again
+
+##### Telnet
+
+This should be imported as `TelnetHelper` from `@companion-module/base` instead of the old path.
+
+Most usage of the class is the same, only the differences are documented:
+
+* The `send` method no longer accepts a callback. Instead it returns a promise that must be handled. 
+* The `status_change` event emits different statuses, to match how they have changed elsewhere. It now emits `'ok' | 'connecting' | 'disconnected' | 'unknown_error'`
+* There are some new readonly properties added: `isConnected`, `isConnecting` and `isDestroyed`
+* The `write` and `send` methods have been combined into a single `send` method. Behaviour is the same, just the name has changed
+* Any previously visible class members have been hidden. If you rely on any, let us know and we shall look at extending the wrapper or making things public again
+
+
+#### 12) Updating your main class
 
 Finally, we are ready to look at your main class.
 
@@ -382,7 +423,7 @@ Congratulations. You have now converted all of your code!
 
 It is time to take a break, as next we shall be running and testing it.
 
-#### 12) Run it and debug!
+#### 13) Run it and debug!
 
 Startup companion, and make sure you have it setup so that it will find your custom module.
 
@@ -393,6 +434,12 @@ If it does not, hopefully you can figure out what has broken. There are too many
 Once it is running, make sure to test every action, feedback, variable and preset. It is very easy to make a mistake during the upgrading process. Whatever bugs you find now means less to be found by other users.
 
 When you are happy with it being stable enough for others to test, let us know and we shall include it in the beta builds.
+
+#### 14) Feedback
+
+If you have any feedback on how this process went then either send a message in slack or open an issue on [Github](https://github.com/bitfocus/companion-module-base/issues) to let us know. We won't be able to cater to everything you dislike about the changes, as other modules are already using these new apis, but perhaps we can make the transition smoother?
+
+Have an idea of a new connection helper that would be beneficical to you? Or have some utility code that you are copying into multiple modules? We are interested to hear this. We are happy to add more to `@companion-module/base` if it will be useful to many modules and is unlikely to result in breaking changes.
 
 #### xx) Distribution of your module
 
