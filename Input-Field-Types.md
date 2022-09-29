@@ -14,5 +14,6 @@ There are some [common properties](https://bitfocus.github.io/companion-module-b
 * [Multi Dropdown](https://bitfocus.github.io/companion-module-base/interfaces/CompanionInputFieldMultiDropdown.html)
 * [Checkbox](https://bitfocus.github.io/companion-module-base/interfaces/CompanionInputFieldCheckbox.html)
 * [Number](https://bitfocus.github.io/companion-module-base/interfaces/CompanionInputFieldNumber.html)
+* [Custom Variable](https://bitfocus.github.io/companion-module-base/interfaces/CompanionInputFieldCustomVariable.html)
 
 It is possible that there are some new field types not linked to in the list above. You can discover these in the 'Heirarchy' section of [this page](https://bitfocus.github.io/companion-module-base/interfaces/CompanionInputFieldBase.html).

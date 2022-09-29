@@ -41,3 +41,4 @@ The `options` property of the action definition is an array of input types, as d
 Actions also support the following advanced features:
 - [subscribe & unsubscribe flow](Subscribe-unsubscribe-flow)
 - [learn option values](Learn-action-feedback-values)
+- [result to custom variable](Setting-custom-variables)
