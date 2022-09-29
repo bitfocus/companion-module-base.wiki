@@ -19,6 +19,7 @@ All the actions are passed in as one javascript object, like
 ```
 
 The minimum you need to define for an actions is as follows:
+
 ```js
 {
     name: 'My first action',
@@ -39,6 +40,7 @@ The `options` property of the action definition is an array of input types, as d
 ### Further Reading
 
 Actions also support the following advanced features:
+
 - [subscribe & unsubscribe flow](Subscribe-unsubscribe-flow)
 - [learn option values](Learn-action-feedback-values)
 - [result to custom variable](Setting-custom-variables)

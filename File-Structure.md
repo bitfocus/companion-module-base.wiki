@@ -2,7 +2,7 @@ When creating a new module, we recommend either using [the template](https://git
 
 - TODO - list some here
 
-Below are the minimum files necessary to create a control module for Companion.  You can create subfolders and other support Javascript files as needed.
+Below are the minimum files necessary to create a control module for Companion. You can create subfolders and other support Javascript files as needed.
 
 ### .gitignore
 
@@ -18,7 +18,7 @@ A structured 'Help' document that is used within Companion to help users underst
 
 ### companion/manifest.json
 
-Provides information to Companion about the module.  See [[manifest.json]]
+Provides information to Companion about the module. See [[manifest.json]]
 
 ### LICENSE
 

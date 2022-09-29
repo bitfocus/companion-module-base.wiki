@@ -8,9 +8,8 @@ Then inside your action callback, you can do a call like `this.setCustomVariable
 Note: If the variable id is not valid you will not be informed.
 
 Some additional rules around this:
-* Remember that these variables are owned by the user. You should only change them when asked.
-* This must be opt-in by the user. The input field will default to 'None', and you must respect that
-* You must not set the value of any custom variables at times other than the result of an action
-* You must not attempt to discover the custom variables in any way other than the value of this input field.
 
-
+- Remember that these variables are owned by the user. You should only change them when asked.
+- This must be opt-in by the user. The input field will default to 'None', and you must respect that
+- You must not set the value of any custom variables at times other than the result of an action
+- You must not attempt to discover the custom variables in any way other than the value of this input field.

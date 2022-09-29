@@ -318,11 +318,11 @@ This should be imported as `UDPHelper` from `@companion-module/base` instead of 
 
 Most usage of the class is the same, only the differences are documented:
 
-* The `addMembership` method has been removed. It was previously broken and appeared unused by any module. If you have need for it, it can be reimplemented
-* The `send` method no longer accepts a callback. Instead it returns a promise that must be handled. 
-* The `status_change` event emits different statuses, to match how they have changed elsewhere. It now emits `'ok' | 'unknown_error'`
-* There are some new readonly properties added: `isDestroyed`
-* Any previously visible class members have been hidden. If you rely on any, let us know and we shall look at extending the wrapper or making things public again
+- The `addMembership` method has been removed. It was previously broken and appeared unused by any module. If you have need for it, it can be reimplemented
+- The `send` method no longer accepts a callback. Instead it returns a promise that must be handled.
+- The `status_change` event emits different statuses, to match how they have changed elsewhere. It now emits `'ok' | 'unknown_error'`
+- There are some new readonly properties added: `isDestroyed`
+- Any previously visible class members have been hidden. If you rely on any, let us know and we shall look at extending the wrapper or making things public again
 
 ##### TCP
 
@@ -330,11 +330,11 @@ This should be imported as `TCPHelper` from `@companion-module/base` instead of 
 
 Most usage of the class is the same, only the differences are documented:
 
-* The `send` method no longer accepts a callback. Instead it returns a promise that must be handled. 
-* The `status_change` event emits different statuses, to match how they have changed elsewhere. It now emits `'ok' | 'connecting' | 'disconnected' | 'unknown_error'`
-* There are some new readonly properties added: `isConnected`, `isConnecting` and `isDestroyed`
-* The `write` and `send` methods have been combined into a single `send` method. Behaviour is the same, just the name has changed
-* Any previously visible class members have been hidden. If you rely on any, let us know and we shall look at extending the wrapper or making things public again
+- The `send` method no longer accepts a callback. Instead it returns a promise that must be handled.
+- The `status_change` event emits different statuses, to match how they have changed elsewhere. It now emits `'ok' | 'connecting' | 'disconnected' | 'unknown_error'`
+- There are some new readonly properties added: `isConnected`, `isConnecting` and `isDestroyed`
+- The `write` and `send` methods have been combined into a single `send` method. Behaviour is the same, just the name has changed
+- Any previously visible class members have been hidden. If you rely on any, let us know and we shall look at extending the wrapper or making things public again
 
 ##### Telnet
 
@@ -342,12 +342,11 @@ This should be imported as `TelnetHelper` from `@companion-module/base` instead 
 
 Most usage of the class is the same, only the differences are documented:
 
-* The `send` method no longer accepts a callback. Instead it returns a promise that must be handled. 
-* The `status_change` event emits different statuses, to match how they have changed elsewhere. It now emits `'ok' | 'connecting' | 'disconnected' | 'unknown_error'`
-* There are some new readonly properties added: `isConnected`, `isConnecting` and `isDestroyed`
-* The `write` and `send` methods have been combined into a single `send` method. Behaviour is the same, just the name has changed
-* Any previously visible class members have been hidden. If you rely on any, let us know and we shall look at extending the wrapper or making things public again
-
+- The `send` method no longer accepts a callback. Instead it returns a promise that must be handled.
+- The `status_change` event emits different statuses, to match how they have changed elsewhere. It now emits `'ok' | 'connecting' | 'disconnected' | 'unknown_error'`
+- There are some new readonly properties added: `isConnected`, `isConnecting` and `isDestroyed`
+- The `write` and `send` methods have been combined into a single `send` method. Behaviour is the same, just the name has changed
+- Any previously visible class members have been hidden. If you rely on any, let us know and we shall look at extending the wrapper or making things public again
 
 #### 12) Updating your main class
 
@@ -452,7 +451,7 @@ We appreciate that this update is throwing a lot of changes at you, but changes 
 
 #### xx) Distribution of your module
 
-If your module makes use of any native libraries (they have a component written in c++), such as `sharp` or `node-hid`, then unfortonately you must pause here for now. We have not yet looked into how we can best handle modules like this. 
+If your module makes use of any native libraries (they have a component written in c++), such as `sharp` or `node-hid`, then unfortonately you must pause here for now. We have not yet looked into how we can best handle modules like this.
 
 For everyone else, you can run `yarn companion-module-build` to produce a `pkg.tgz`. This file contains everything a user needs to be able to run your module. A `tgz` file is like a `zip` file, but different encoding. You can extract it into an appropriate folder and companion will be able to load it in.  
 In a future release of companion, we expect to add a way to import those files into companion so that users can get individual module updates. We don't want to rush this, so have decided to leave it out of the initial 3.0 release.
@@ -467,10 +466,12 @@ To configure your module for prettier, add the line `"prettier": "@companion-mod
 You should also add `"format": "prettier -w ."` to the `scripts` block, so that you can run `yarn format` to format all the code
 
 We recommend adding a `.prettierignore` file too, containing:
+
 ```
 package.json
 pkg
 ```
+
 You can list other files/folders here that should be ignores. We want to ignore package.json as prettier and yarn disagree on how it should be formatted.
 
 Tip: If you use vscode, you can install the prettier plugin, and enable 'format on save'. This means you never have to worry about triggering a format as it will be done for you! Many other code editors will have similar plugins available.
@@ -479,6 +480,7 @@ Tip: If you use vscode, you can install the prettier plugin, and enable 'format 
 
 We provide some typescript config presets that you can use. These are configured for what we believe to be best practise, but they can be configured to be too strict for some.
 Your full tsconfig.json could be setup as:
+
 ```json
 {
 	"extends": "@companion-module/tools/tsconfig/node14/recommended",
@@ -488,11 +490,12 @@ Your full tsconfig.json could be setup as:
 		"outDir": "./dist",
 		"baseUrl": "./",
 		"paths": {
-			"*": ["./node_modules/*"],
+			"*": ["./node_modules/*"]
 		}
 	}
 }
 ```
+
 You are free to override properties as you wish, this is only our recommendation after all.
 
 If you have any suggestions on changes to make to this base tsconfig, do [open an issue](https://github.com/bitfocus/companion-module-tools/issues) to let us know. We hope to collect some alteranate presets along with recommended.
@@ -502,12 +505,15 @@ If you have any suggestions on changes to make to this base tsconfig, do [open a
 We recommend using eslint to lint your code. This can find some easily overlooked but common bugs in your code, among other things.
 
 To configure it, create a file called `.eslintrc.cjs` with the contents:
+
 ```js
 module.exports = {
 	extends: './node_modules/@companion-module/tools/eslint/main.cjs',
 }
 ```
+
 and to the `scripts` block in your `package.json` add:
+
 ```js
 "lint:raw": "eslint --ext .ts --ext .js --ignore-pattern dist --ignore-pattern pkg",
 "lint": "yarn lint:raw ."
