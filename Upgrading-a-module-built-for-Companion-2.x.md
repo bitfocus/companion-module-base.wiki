@@ -440,7 +440,21 @@ Once it is running, make sure to test every action, feedback, variable and prese
 
 When you are happy with it being stable enough for others to test, let us know and we shall include it in the beta builds.
 
-#### 14) Feedback
+#### 14) Package it and test
+
+For modules in this new format, we require them to be packaged with some special tooling. This is done to both reduce the number of files that your module spans on disk, and also the size. Loading code spread across hundreds of files is surprisingly slow on some oses, any by combining it all into a few files, we can often reduce the size from multiple mb, to a few hundred kb.
+
+Sometimes once built there are issues that prevent them from running, so it is a good idea to test it before distributing it. In our experience, issues often occur when working with files from disk, or introducing a new dependency that doesn't play nice. Once you have done this once, if you are just changing some internal logic you probably don't need to repeat this unless you want to be sure.
+
+You can build your module into this format with `yarn companion-module-build`. If this was successful, there should now be a `pkg` folder and a `pkg.tgz` file. These both contain the biult version of your module!  
+If you create an empty file `DEBUG-PACKAGED` in your module folder, then companion will read the code from `pkg` instead. This will let you test it.  
+You probably don't need to do a very thorough test, as long as it starts and connects to your device and a couple of actions work it should be fine.
+
+Make sure to remove this `DEBUG-PACKAGED` file once you are done testing it, or next time you try to update your module it will keep loading the copy from `pkg`!
+
+If you encountered any issues in this process that you need help with, then have a look at the [Module packaging](Module-packaging) wiki page for additional tips.
+
+#### 15) Feedback
 
 Have any thoughts/feedback on this process? Anything in the docs that should be improved? Do [let us know](https://github.com/bitfocus/companion-module-base/issues), we are interested in your feedback!  
 We won't be able to cater to everything you dislike about the changes, as other modules are already using these new apis, but perhaps we can make the transition smoother?
@@ -449,85 +463,13 @@ Have an idea of a new connection helper that would be beneficical to you? Or hav
 
 We appreciate that this update is throwing a lot of changes at you, but changes of this scale are a rare occurance and shouldn't be necessary to repeat for at least another 5 years.
 
-#### xx) Distribution of your module
+#### 16) Follow up recommendations
 
-If your module makes use of any native libraries (they have a component written in c++), such as `sharp` or `node-hid`, then unfortonately you must pause here for now. We have not yet looked into how we can best handle modules like this.
+There are some extra steps that we recommend modules take, but are completely optional.
 
-For everyone else, you can run `yarn companion-module-build` to produce a `pkg.tgz`. This file contains everything a user needs to be able to run your module. A `tgz` file is like a `zip` file, but different encoding. You can extract it into an appropriate folder and companion will be able to load it in.  
-In a future release of companion, we expect to add a way to import those files into companion so that users can get individual module updates. We don't want to rush this, so have decided to leave it out of the initial 3.0 release.
-
-#### xx) Follow up: Setting up code formatting
-
-We recommend setting up code formatting for your module. This helps with the readability of code. It is completely optional.
-
-We use prettier to format the Companion code, and you can do the same. `@companion-module/tools` provides a config preset that you can use, but you are also welcome to use your own or a different tool. Be aware that by using a different tool, it will be harder for contributors to format any contributions.
-
-To configure your module for prettier, add the line `"prettier": "@companion-module/tools/.prettierrc.json",` to your package.json.
-You should also add `"format": "prettier -w ."` to the `scripts` block, so that you can run `yarn format` to format all the code
-
-We recommend adding a `.prettierignore` file too, containing:
-
-```
-package.json
-pkg
-```
-
-You can list other files/folders here that should be ignores. We want to ignore package.json as prettier and yarn disagree on how it should be formatted.
-
-Tip: If you use vscode, you can install the prettier plugin, and enable 'format on save'. This means you never have to worry about triggering a format as it will be done for you! Many other code editors will have similar plugins available.
-
-#### xx) Follow up: Typescript config
-
-We provide some typescript config presets that you can use. These are configured for what we believe to be best practise, but they can be configured to be too strict for some.
-Your full tsconfig.json could be setup as:
-
-```json
-{
-	"extends": "@companion-module/tools/tsconfig/node14/recommended",
-	"include": ["src/**/*.ts"],
-	"exclude": ["node_modules/**", "src/**/*spec.ts", "src/**/__tests__/*", "src/**/__mocks__/*"],
-	"compilerOptions": {
-		"outDir": "./dist",
-		"baseUrl": "./",
-		"paths": {
-			"*": ["./node_modules/*"]
-		}
-	}
-}
-```
-
-You are free to override properties as you wish, this is only our recommendation after all.
-
-If you have any suggestions on changes to make to this base tsconfig, do [open an issue](https://github.com/bitfocus/companion-module-tools/issues) to let us know. We hope to collect some alteranate presets along with recommended.
-
-#### xx) Follow up: Setting up code linting
-
-We recommend using eslint to lint your code. This can find some easily overlooked but common bugs in your code, among other things.
-
-To configure it, create a file called `.eslintrc.cjs` with the contents:
-
-```js
-module.exports = {
-	extends: './node_modules/@companion-module/tools/eslint/main.cjs',
-}
-```
-
-and to the `scripts` block in your `package.json` add:
-
-```js
-"lint:raw": "eslint --ext .ts --ext .js --ignore-pattern dist --ignore-pattern pkg",
-"lint": "yarn lint:raw ."
-```
-
-You can now run `yarn lint` and see any linter errors. If you need any help understanding the errors or warnings you are given, the eslint docs are really helpful.
-You are free to override any rules you wish in your `.eslintrc.cjs`, these steps will give you our recommended (and rather strict) configuration preset.
-
-Tip: You can set it up so that git runs the linter when you make a commit, so you can be sure that only good code is committed. Take a look at xxxxx for an example of how to setup husky & lint-staged to achieve this.
-
-If you have any suggestions on changes to make to this eslint config, do [open an issue](https://github.com/bitfocus/companion-module-tools/issues) to let us know. We hope that this set of rules will evolve over time based on what is and isnt useful to module developers.
-
-#### xx) Follow up: Could any feedbacks be converted to booleans?
-
-#### xx) Follow up: Would you benefit from the subscribe/unsubscribe callbacks?
-
-#### xx) Follow up: Would any actions/feedbacks benefit from the learn callback?
+- [Setting up code formatting](Code-formatting)
+- [Reusable Typescript config](Typescript-config)
+- [Setting up code linting](Code-linting)
+- [Could any feedbacks be converted to booleans?](Migrating-legacy-to-boolean-feedbacks)
+- [Using the subscribe/unsubscribe callbacks](Subscribe-unsubscribe-flow)
+- [Using the learn callbacks](Learn-action-feedback-values)
