@@ -212,6 +212,8 @@ This has been split into `dropdown` and `multidropdown`.
 
 `minSelection` and `maximumSelectionLength` are only valid for `multidropdown`
 
+`maximumSelectionLength` has been renamed to `maxSelection`
+
 `regex` and `allowCustom` are only valid for `dropdown`
 
 ##### multiselect
