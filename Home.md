@@ -21,6 +21,7 @@ Once you have installed fnm execute the following in a terminal, to install node
 fnm install 14
 fnm use 14
 fnm default 14
+corepack enable
 ```
 
 ### 2) Install Companion
@@ -52,9 +53,9 @@ You are now ready to start developing your module.
 You should notice that whenever you save a file inside your `companion-module-dev` folder, companion will restart itself.  
 If it does not, or you are having issues getting your module to load in then please reach out on slack and we will be happy to assist you in getting started.
 
-1. Install a suitable version of NodeJS
-2. Install a release/beta build of companion
-3. Create a `companion-module-dev` folder somewhere on your computer, and clone your module as a folder inside it
-4. Launch companion
-5. Click the cog in the Companion launcher, and select your `companion-module-dev` in the 'Developer modules path' field.
-6. Start working on your module!
+### Further Reading
+
+- [Creating a module](Creating-a-module)
+- [Actions](Actions)
+- [Feedbacks](Feedbacks)
+- [Variables](Variables)
