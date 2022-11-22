@@ -156,37 +156,60 @@ If you are using `subscribe`, `unsubscribe` or `learn`, the object parameter has
 
 #### 7) Updating your presets
 
-If you are using typescript, `CompanionPreset` has been split into two types, `CompanionPressButtonPresetDefinition` and `CompanionSteppedButtonPresetDefinition`. One for the default `press` behaviour, and one which should be used where presets were previously setup for `latching`. There is also a `CompanionPresetDefinitions` defining a collection of these objects.
-
-Tip: The `CompanionSteppedButtonPresetDefinition` is a new button mode which replacing the `latch` property, and can do a lot more. You can read more at TODO.
+If you are using typescript, `CompanionPreset` has been renamed to `CompanionButtonPresetDefinition`. There is also a `CompanionPresetDefinitions` defining a collection of these objects.
 
 The first change to be aware of, is that the `setPresetDefinitions()` function is now expecting an object of presets, rather than array. This is for better consistency with actions and feedbacks, and also provides a unique id for each preset.
 
 For the preset definitions, the following changes have been made for both types:
 
-- `type` is a new property that must be either `press` or `step`, depending on which type of button your preset is
+- `type` is a new property that must be `button`
 - `label` has been renamed to `name`
 - `options` is a new property of some behavioural properties for the button. Its contents is explained below.
 - `bank` has been renamed to `style`. Additionally some properties have been moved out of this object, listed below.
 - `bank.style` has been removed
 - `bank.relative_delay` has been moved to `options.relativeDelay`
-- `bank.latch` has been removed. If you had set this to true, then you need to convert the preset to `type: 'step'`
+- `bank.latch` has been removed. This will be handled below when changing the actions
 - `feedbacks` The objects inside this have changed slightly. The `type` property has been renamed to `feedbackId`, for better consistency.
-- `actions` and `release_actions` have been combined into `actions`, the exact structure depends on the type.
+- `actions` and `release_actions` have been combined into `steps`, the exact structure is documented below.
 
-Note: Even when there are no actions or feedbacks, you would need to put those objects in : `feedbacks: []` & `actions: []`.
+Note: Even when there are no actions or feedbacks, you would need to put those objects in : `feedbacks: []` & `steps: []`.
 
 Note: Rememeber that the `rgb` and `rgbRev` methods no longer exist on your instance class. They have been renamed to `combineRgb` and `splitRgb` and should be imported from `'@companion-module/base'`.
 
-If your preset is a 'press' type (or non-latching), then the following also applies:
+The latch button mode has been replaced with a more flexible 'stepped' system. On each button, you can have as many steps as you wish, each with their own down/up/rotate actions. When releasing the button, it will by default automatically progress to the next step, or you can disable that and use an internal action to change the current step of a button.  
+While is is wordier and more complex to make a latched button, this allows for much more complex flows, such as using another button as a 'shift' key, or having one 'go' button which runs the whole pre-programmed show.
 
-- The `actions` object is formed as `{ down: [], up: [] }`, describing the actions to perform on the down and up of the button.
-- The objects inside of `actions` have had the `action` property renamed to `actionId`, for better consistency.
+The `steps` property is an array of objects. Each object should be at a minimum `{ down: [], up: [] }` (`rotate_left` and `rotate_right` are also valid here).
 
-If your preset is a 'step' type (or latching), then the following also applies:
+For example, a normal button will only have one step:
 
-- The `actions` object is formed as `{ '0': [], '1': [] }`, describing the actions for each step. If you wish to have more steps, you can add a `'2'` and `'3'` and so on to that. The numbers must be sequential integers.
-- The objects inside of `actions` have had the `action` property renamed to `actionId`, for better consistency.
+```javascript
+steps: [
+	{
+		down: [],
+		up: [],
+	},
+]
+```
+
+Or you can match the old latching behaviour with:
+
+```javascript
+steps: [
+	{
+		// Put the 'latch' actions here
+		down: [],
+		up: [],
+	},
+	{
+		// Put the 'unlatch' actions here
+		down: [],
+		up: [],
+	},
+]
+```
+
+For the action objects inside of each of these steps, the `action` property renamed to `actionId`, for better consistency with elsewhere.
 
 #### 8) Updating options and config fields
 
