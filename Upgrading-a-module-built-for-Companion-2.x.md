@@ -229,8 +229,6 @@ The `text` type has been renamed to `static-text`
 
 These have been combined into one `textinput`. With a new `useVariables` property to select the mode.
 
-TODO - this isnt true.. what should this be?
-
 ##### dropdown
 
 This has been split into `dropdown` and `multidropdown`.
