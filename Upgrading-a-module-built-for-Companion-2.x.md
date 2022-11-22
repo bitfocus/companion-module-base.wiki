@@ -175,6 +175,7 @@ For the preset definitions, the following changes have been made for both types:
 - `actions` and `release_actions` have been combined into `actions`, the exact structure depends on the type.
 
 Note: Even when there are no actions or feedbacks, you would need to put those objects in : `feedbacks: []` & `actions: []`.
+
 Note: Rememeber that the `rgb` and `rgbRev` methods no longer exist on your instance class. They have been renamed to `combineRgb` and `splitRgb` and should be imported from `'@companion-module/base'`.
 
 If your preset is a 'press' type (or non-latching), then the following also applies:
