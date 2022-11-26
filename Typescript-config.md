@@ -3,7 +3,7 @@ Your full tsconfig.json could be setup as:
 
 ```json
 {
-	"extends": "@companion-module/tools/tsconfig/node14/recommended",
+	"extends": "@companion-module/tools/tsconfig/node18/recommended",
 	"include": ["src/**/*.ts"],
 	"exclude": ["node_modules/**", "src/**/*spec.ts", "src/**/__tests__/*", "src/**/__mocks__/*"],
 	"compilerOptions": {

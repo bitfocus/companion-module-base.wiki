@@ -15,12 +15,12 @@ There are many ways of doing this. We recommend using a version manager, to allo
 In the past, we recommended using `n`, but that requires a version node.js to be installed first.  
 Our recommendation is to use [fnm](https://github.com/Schniz/fnm#installation) It is fast and cross-platform. You are free to install any other way you wish, but you will need to figure out the correct commands or ensure you have the right version at each point.
 
-Once you have installed fnm execute the following in a terminal, to install node.js v14 and make it be the default.
+Once you have installed fnm execute the following in a terminal, to install node.js v18 and make it be the default.
 
 ```
-fnm install 14
-fnm use 14
-fnm default 14
+fnm install 18
+fnm use 18
+fnm default 18
 corepack enable
 ```
 
