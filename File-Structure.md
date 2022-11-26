@@ -1,6 +1,7 @@
 When creating a new module, we recommend either using [the template](https://github.com/bitfocus/companion-module-template) or one of our recommended reference modules:
 
-- TODO - list some here
+- [generic-osc](https://github.com/bitfocus/companion-module-generic-osc)
+- [homeassistant-server](https://github.com/bitfocus/companion-module-homeassistant-server)
 
 Below are the minimum files necessary to create a control module for Companion. You can create subfolders and other support Javascript files as needed.
 

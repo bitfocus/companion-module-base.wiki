@@ -79,7 +79,8 @@ TODO - write more about async or find some good tutorials/docs/examples
 
 If you are ever unsure on how something should look, we recommend looking at the following modules. This is a curated list of up-to-date and well maintained modules. If you are still unsure, then reach out in #module-development in slack.
 
-- TODO
+- [generic-osc](https://github.com/bitfocus/companion-module-generic-osc)
+- [homeassistant-server](https://github.com/bitfocus/companion-module-homeassistant-server)
 
 Advanced users: You are now able to make your module be ESM if you wish. It is completely optional and should require no special configuration for companion.
 
