@@ -24,21 +24,29 @@ fnm default 14
 corepack enable
 ```
 
-### 2) Install Companion
+### 2) Other tools
+
+To edit the source code or write new code you can use any text editor you like, but there are many editors which are made especially for developing computer code or even better especially for JavaScript.
+If you have no idea you should try the [Visual Studio Code](https://code.visualstudio.com/) editor.
+
+You will also need to install [git](https://git-scm.com/), which is what we use with to manage, upload and download the sourcecode with [GitHub](https://github.com/bitfocus). On macos this available from homebrew.  
+If you have never used git or github before, have a read of our [Git crashcourse](Git-crashcourse).
+
+TODO - we should recommend a free git gui tool
+
+### 3) Install Companion
 
 It is now possible to develop modules against any standard release or beta build of Companion!
 
 You can download and install a recent version from [the website](https://bitfocus.io/user/downloads)
 
-### 3) Clone the module
+### 4) Clone the module
 
 Create a `companion-module-dev` folder somewhere on your computer. You can call it whatever you like.  
 If you are working on an existing module, clone it inside this folder using your prefered git tool.  
 If you are making a new module, then clone the boilerplate to an appropriately named folder inside of `companion-module-dev`
 
-TODO - we should recommend a free git gui tool
-
-### 4) Launch and setup Companion
+### 5) Launch and setup Companion
 
 Once you have the companion launcher open, click the cog in the top right. This will reveal a 'Developer modules path' field. Use this to select the `companion-module-dev` folder you created earlier.
 
@@ -46,12 +54,14 @@ Once you have the companion launcher open, click the cog in the top right. This 
 
 Companion will now load in any modules it finds from that folder when starting.
 
-### 5) Start working on your module
+### 6) Start working on your module
 
 You are now ready to start developing your module.
 
 You should notice that whenever you save a file inside your `companion-module-dev` folder, companion will restart itself.  
 If it does not, or you are having issues getting your module to load in then please reach out on slack and we will be happy to assist you in getting started.
+
+You should start at [Module development 101](Module-development-101)
 
 ### Further Reading
 
