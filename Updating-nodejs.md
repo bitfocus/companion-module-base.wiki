@@ -13,6 +13,8 @@ Companion knows what version of nodejs your module is compatible with by looking
 
 To change the version your module is using, set this value to an appropriate version. For now this must be `node18`, a list of acceptable values will be added here when possible.
 
+Make sure that your version of the `@companion-module/base` dependency is appropriate for the version of Companion too. Currently this must be `~0.6`
+
 If you are using typescript, you should update your preset to have sensible `target` and `lib` values. If you are using a preset from `@companion-module/base`, then check for one designed for the same version of nodejs.
 
 If your module has an `engines` field in the package.json, make sure that has a sensible value.
