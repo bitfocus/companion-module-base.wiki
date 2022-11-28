@@ -51,6 +51,7 @@ The following properties can be removed:
 
 - api_version
 - keywords
+- legacy
 - manufacturer
 - product
 - shortname
@@ -58,6 +59,7 @@ The following properties can be removed:
 - bugs
 - homepage
 - author
+- contributors
 
 Note: some of these are standard npm properties, but they are no longer necessary and are defined in the manifest.json
 
