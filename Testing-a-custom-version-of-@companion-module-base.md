@@ -1,0 +1,15 @@
+Sometimes it may be useful to test or use an unreleased version of `@companion-module/base`. This commonly happens when new features are added to this library, before they are deemed ready for general use.
+
+**Warning:** Modules using unreleased versions of `@companion-module/base` should not be distributed. There will often be subtle differences between the unreleased version and the final version that will cause bugs. Make sure to only use released versions in any distributed/published module versions.
+
+## Using an unreleased version
+
+1) clone this repository somewhere on your computer if you havent already `git clone https://github.com/bitfocus/companion-module-base.git`
+1) cd into the cloned folder `cd companion-module-base`
+1) If the version you want is a branch, checkout the branch, or main if you want the primary branch. eg `git checkout main`
+1) Install dependencies `yarn install`
+1) Build the library `yarn build`. If this step fails with an error, you will need to resolve this
+1) Make the library available through `yarn link` (if you have done this before, it can be skipped)
+1) Inside your module folder, link in the local version `yarn link @companion-module/base`. This may need to be repeated anytime you run add/install/remove any dependencies from your module.
+
+Note: be aware that the custom version will stay with your module as you switch branches. Once you are done, the best way to ensure you are using the version defined in your `package.json` is to delete your `node_modules` folder and run `yarn install` to regenerate it
