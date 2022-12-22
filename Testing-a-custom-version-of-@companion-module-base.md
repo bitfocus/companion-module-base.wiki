@@ -4,6 +4,8 @@ Sometimes it may be useful to test or use an unreleased version of `@companion-m
 
 ## Using an unreleased version
 
+This can sometimes be done against a normal build of companion, unless the changes to this library require changes in companion too.
+
 1) clone this repository somewhere on your computer if you havent already `git clone https://github.com/bitfocus/companion-module-base.git`
 1) cd into the cloned folder `cd companion-module-base`
 1) If the version you want is a branch, checkout the branch, or main if you want the primary branch. eg `git checkout main`
