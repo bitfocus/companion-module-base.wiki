@@ -33,10 +33,3 @@ this.setVariableValues({
 ```
 
 Note: Please try to batch variable updates whenever possible, as updating the values has a cost. If you are calling it multiple times in a short span of time, consider if it would be possible to batch the calls so it is only done once.
-
-The function on callback is what gets executed when the action is executed. It used to be possible to define this elsewhere, but that is no longer the case.
-You can see a description of the `action` object passed into the callback in [the documentation](https://bitfocus.github.io/companion-module-base/interfaces/CompanionActionEvent.html). Make sure to not use any of the deprecated properties, they will be removed without warning!
-
-There are more properties available, which are described in full in [the documentation](https://bitfocus.github.io/companion-module-base/interfaces/CompanionActionDefinition.html)
-
-The `options` property of the action definition is an array of input types, as defined [here](Input-Field-Types)
