@@ -4,7 +4,7 @@ Sometimes, an action can produce a bit of data that the user may want to do some
 
 Instead, you can output to a custom-variable. To do so, you can add an input field of type ['custom-variable'](https://bitfocus.github.io/companion-module-base/interfaces/CompanionInputFieldCustomVariable.html). The options to this are automatically populated for you.
 
-Then inside your action callback, you can do a call like `this.setCustomVariable(action.options.result, 'Your value')` to set the value.  
+Then inside your action callback, you can do a call like `this.setCustomVariableValue(action.options.result, 'Your value')` to set the value.  
 Note: If the variable id is not valid you will not be informed.
 
 Some additional rules around this:
