@@ -79,7 +79,7 @@ The below commands will help you do just that:
 
 For printing to console, if you launch through terminal:
 
-- `console.log('you data/message');`
+- `console.log('your data/message');`
 
 And if you want it in the log in the web interface, see [the log method](https://bitfocus.github.io/companion-module-base/classes/InstanceBase.html#log).
 
