@@ -51,11 +51,13 @@ The minimum you need to define for a boolean feedback is as follows:
 The function on callback is what gets executed when the feedback is executed. It used to be possible to define this elsewhere, but that is no longer the case.
 You can see a description of the `feedback` object passed into the callback in the documentation. For [boolean feedbacks](https://bitfocus.github.io/companion-module-base/interfaces/CompanionFeedbackBooleanEvent.html), or for [advanced feedbacks](https://bitfocus.github.io/companion-module-base/interfaces/CompanionFeedbackAdvancedEvent.html). Make sure to not use any of the deprecated properties, they will be removed without warning!
 
-Note: unlike actions, the feedback callback must not be async or return a promise
+As of `@companion-module/base#v1.1.0`, feedback callbacks can now be async or return a promise.
 
 There are more properties available, which are described in full in the documentation. For [boolean feedbacks](https://bitfocus.github.io/companion-module-base/interfaces/CompanionBooleanFeedbackDefinition.html), or for [advanced feedbacks](https://bitfocus.github.io/companion-module-base/interfaces/CompanionAdvancedFeedbackDefinition.html)
 
 The `options` property of the feedback definition is an array of input types, as defined [here](Input-Field-Types)
+
+As of `@companion-module/base#v1.1.0`, there is now a second parameter to each of `callback`, `subscribe`, `unsubscribe` and `learn`. This contains some utility methods that you may need. The full definition of this type is [here](https://bitfocus.github.io/companion-module-base/types/CompanionFeedbackContext.html). See the section below on Using variables for more details.
 
 ### Feedback types
 
@@ -68,6 +70,12 @@ Advanced feedbacks can still be useful, to return dynamic values derived from th
 Prior to Companion 2.2, it was only possible to write the `advanced` type of feedbacks, so many modules are still using those.
 
 It is possible to [Migrating legacy to boolean feedbacks](Migrating-legacy-to-boolean-feedbacks).
+
+### Using variables
+
+As of `@companion-module/base#v1.1.0`, it is now possible to use `parseVariablesInString` in feedbacks.
+
+This is achieved with the `parseVariablesInString` on the context parameter of the feedback callback. This method is provided so that Companion can track what variables your feedback used during the execution of the `callback`, which lets it be rechecked when those variables change. If you use `parseVariablesInString` off the `InstanceBase` class instead, your feedback will **not** be rechecked when variables change.
 
 ### Further Reading
 

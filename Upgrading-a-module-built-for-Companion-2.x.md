@@ -110,10 +110,11 @@ If you need help figuring out how to convert your code from the old `action` met
 
 The parameters supplied to the `callback` or `action` function have been restructured too:
 
-- There is now one parameter instead of two
+- The second parameter has been merged into the first, with some utility methods provided in the second parameter.
 - `action` has been renamed to `actionId` to be more consistent with elsewhere. This is the `id` you gave your actionDefinition.
 - `deviceId` is no longer provided as we don't see a use case for why this is useful. Let us know if you have one and we shall consider re-adding it
 - `bank` and `page` are no longer provided. These have been replaced by `controlId`. Actions can reside in a trigger rather than on a bank, and controlId lets us express that better. `controlId` is a unique identifier that will be the same for all actions & feedbacks on the same button or inside the same trigger, but its value should not be treated as meaningful. In a later version of companion the value of the `controlId` will change.
+- The new second parameter contains an implmentation of `parseVariablesInString`, this has more purpose for feedbacks, and is provided to actions for consistency
 
 Note: there are some properties on the object with names starting with an underscore that are not mentioned here. You must not use these, as these are temporary properties. They will be removed without notice in a future version.
 
@@ -147,11 +148,12 @@ If you need help figuring out how to convert your code from the old `feedback` m
 
 The parameters supplied to the `callback` or `feedback` function have been restructured too:
 
-- There is now one parameter instead of three
+- The parameters have been merged into one, with some utility methods provided in the second parameter.
 - `type` has been renamed to `feedbackId` to be more consistent with elsewhere. This is the `id` you gave your feedbackDefinition.
 - `bank` and `page` are no longer provided. These have been replaced by `controlId`. Feedbacks can reside in a trigger rather than on a bank, and controlId lets us express that better. `controlId` is a unique identifier that will be the same for all actions & feedbacks on the same button or inside the same trigger, but its value should not be treated as meaningful. In a later version of companion the value of the `controlId` will change.
 - It is no longer possible to get the complete 'bank' object that was provided before. Do let us know if you have a use case for it, we couldn't think of one.
 - For 'advanced' feedbacks, the `width` and `height` properties are now represented by a single `image` property. This helps clarify when they will be defined. Also note that these may not be present for all feedbacks in a future version.
+- The new second parameter contains an implmentation of `parseVariablesInString`. You **must** use this instead of the similar method on the class, otherwise your feedback will not be rechecked when the variables change.
 
 Note: there are some properties on the object with names starting with an underscore that are not mentioned here. You must not use these, as these are temporary properties. They will be removed without notice in a future version.
 

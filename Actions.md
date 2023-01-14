@@ -37,6 +37,8 @@ There are more properties available, which are described in full in [the documen
 
 The `options` property of the action definition is an array of input types, as defined [here](Input-Field-Types)
 
+As of `@companion-module/base#v1.1.0`, there is now a second parameter to each of `callback`, `subscribe`, `unsubscribe` and `learn`. This contains some utility methods that you may need. The full definition of this type is [here](https://bitfocus.github.io/companion-module-base/types/CompanionActionContext.html).
+
 ### Further Reading
 
 Actions also support the following advanced features:
