@@ -440,6 +440,7 @@ Any where the name starts with an underscore must not be used as they are intern
 - The methods `rgb` and `rgbRev` have been removed. They can be imported as `combineRgb` and `splitRgb` from `@companion-module/base` instead
 - The `STATUS_*` properties have been removed, they are no longer useful
 - The `REGEX_*` properties have been removed. Instead you can import `Regex` from `@companion-module/base` and use them from there.
+- The method `defineConst` has been removed. Instead you can either define it as a constant variable outside your class `const YOUR_THING = value` (perhaps in a separate constants.js file?) or as a normal member variable `this.YOUR_THING = value`
 - Anything else? It has likely been removed or forgotten. Ask us on slack
 
 Possible values for status: 'ok', 'connecting', 'disconnected', 'connection_failure', 'bad_config', 'unknown_error', 'unknown_warning'
