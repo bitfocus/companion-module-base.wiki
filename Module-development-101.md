@@ -34,7 +34,7 @@ These other pages will help explain some of the functionality that the module ex
 
 - [[Module Configuration]]
 - [[Actions]]
-- [[Feedback]]
+- [[Feedbacks]]
 - [[Presets]]
 - [[Variables]]
 
@@ -68,7 +68,7 @@ Most (so far all) modules do want to provide some interaction with the user. The
 
 - [[Module Configuration]]
 - [[Actions]]
-- [[Feedback]]
+- [[Feedbacks]]
 - [[Presets]]
 - [[Variables]]
 
