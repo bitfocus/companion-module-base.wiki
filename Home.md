@@ -50,7 +50,7 @@ If you are making a new module, then clone the boilerplate to an appropriately n
 
 Once you have the companion launcher open, click the cog in the top right. This will reveal a 'Developer modules path' field. Use this to select the `companion-module-dev` folder you created earlier.
 
-![Launcher window](images/launcher-developer-mode.png)
+![Launcher window](/images/launcher-developer-mode.png)
 
 Companion will now load in any modules it finds from that folder when starting.
 
