@@ -52,7 +52,7 @@ Once you have the companion launcher open, click the cog in the top right. This 
 
 ![Launcher window](images/launcher-developer-mode.png)
 
-Companion will now load in any modules it finds from that folder when starting.
+Companion will load in any modules it finds from that folder when starting, and will restart itself whenever a file inside that folder is changed.
 
 ### 6) Start working on your module
 

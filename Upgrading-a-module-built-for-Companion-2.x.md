@@ -7,16 +7,23 @@ The general shape of the api should be familiar, but many methods names have bee
 
 Technology has also evolved since many of the modules were written, with many of them using js syntax that was superseded in 2015! As part of this overhaul, we have imposed some minimum requirements for tooling and code style. This shouldnt be an issue, but if you run into any issues let us know on slack and we will help you out.
 
+Note: This guide is written assuming your module is an ES6 class (`class YourModule extends InstanceSkel {`). If it is not, then it would be best to convert it to that format first, to simplify this process. That can be done before starting this conversion for Companion 3.0, as it is supported in all older versions of companion
+
 ### First steps
 
 You no longer need a developer version of companion to develop your module! It can now be done with the version you usually run, or you can keep to the old way if you prefer, but you shall have to refer to the main application development guides for getting that setup and running again.
 
-Note: This is written assuming your module is an ES6 class (`class YourModule extends InstanceSkel {`). If it is not, then it would be best to convert it to that format first, to simplify this process. That can be done before starting this conversion for Companion 3.0, as it is supported in all older versions of companion
+Once you have the companion launcher open, click the cog in the top right. This will reveal a 'Developer modules path' field. Use this to select a `companion-module-dev` folder you created containing your modules code.
 
-TODO - enable developer features
-TODO - is there a log they can view?
+![Launcher window](images/launcher-developer-mode.png)
 
-You can now clone or move or existing clone into the folder you specified for development modules. Once you have done this, launch companion and it should get stuck trying to start the instance and failing, as your code needs updating.
+Companion will load in any modules it finds from that folder when starting, and will restart itself whenever a file inside that folder is changed.
+
+You can now clone or move or existing clone into the folder you specified for development modules. Once you have done this, launch companion and it will report your module as crashing in its status, as your code needs updating.
+
+While developing, you can view a log for an instance in the ui. This will show all messages written with `this.log()`, `this.updateStatus()` and anything written to the console. Some of this is omitted from other logs, this is the best place to see output from your module while it is running.
+
+![Connection debu glo](images/connection-debug-log-button.png)
 
 #### 1) Add new dependencies
 
