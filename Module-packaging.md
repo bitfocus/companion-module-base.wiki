@@ -28,7 +28,19 @@ To start off, create a file `build-config.cjs` in your module folder, with the c
 
 ### Including extra data files
 
-Sometimes it can be useful to store some extra data as text files, or other formats on disk.
+Sometimes it can be useful to store some extra data as text files, or other formats on disk. Once your module is packaged, it wont have access to any files, from the repository unless they are javascript which gets included in the bundle or the files are explicitly copied. You will need to do this to allow any `fs.readFile()` or similar calls to work.
+
+You can include these files by adding something like the following to your `build-config.cjs`:
+```js
+module.exports = {
+	extraFiles: [
+        '*.txt',
+    ],
+}
+```
+You can use any glob pattern to define files to be copied.  
+Make sure you don't copy files you don't need, as these files will be included in the installation for all users of Companion.
+
 
 ### Using native dependencies
 
