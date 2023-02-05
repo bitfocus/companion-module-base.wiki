@@ -24,28 +24,45 @@ In a future release of companion, we expect to add a way to import those files i
 It is possible to adjust some settings in the packaging process, intended to help with some more complex modules.  
 Be careful when using these, as changing these are advanced features that can cause the build process to fail.
 
-To start off, create a file `webpack-ext.cjs` in your module folder, with the contents `module.exports = {}`. Each of these customisation sections will add some data to this file.
+To start off, create a file `build-config.cjs` in your module folder, with the contents `module.exports = {}`. Each of these customisation sections will add some data to this file.
+
+### Including extra data files
+
+Sometimes it can be useful to store some extra data as text files, or other formats on disk.
 
 ### Using native dependencies
 
 Native dependencies are not possible to bundle in the same way as js ones. So to support these requires a bit of extra work on your part.
 
 It is not yet possible to use all native dependencies. We only support ones who publish prebuilt binaries as part of their npm package.  
-This means that `sharp` and `node-hid` are not yet possible to use. Reach out if you are affected by this, we would appreciate some input.
+This means that `sharp` and `node-hid` are not yet possible to use. Reach out if you are affected by this, we would appreciate some input. (`node-hid` has a PR to resolve this, and elsewhere in Companion we are using a fork base on this PR)
 
-To support these modules, the simplest method is to do the following in your `webpack-ext.cjs`, substiting in the name of your dependency:
+To support these modules, you should make one of two changes to your build-config.cjs, depending on how the library works.
 
-```
+If the library is using [`prebuild-install`](https://www.npmjs.com/package/prebuild-install), then it will not work. With `prebuild-install` it is only possible to have the binaries for one platform installed, which isn't compatible with our bundling process. If you need one of these libraries, let us know and we can try and get this working.
+
+If the library is using [`pkg-prebuilds`](https://www.npmjs.com/package/pkg-prebuilds) for loading the prebuilt binaries, then you can use the following syntax. 
+```js
 module.exports = {
-	externals: [
-		{
-			'sharp': 'commonjs sharp',
-		},
+	prebuilds: [
+		'@julusian/freetype2',
 	],
 }
 ```
 
+If the library is using `node-gyp-build`, then the easiest solution is to mark the dependency as an external:
+```js
+module.exports = {
+	externals: [
+		{
+			'node-hid': 'commonjs node-hid',
+		},
+	],
+}
+```
 This isn't the most efficient solution, as it still results in a lot of files on disk. We are looking into whether we can package them more efficiently, but are currently blocked on how most of these dependencies locate the native portion of themselves to load.
+
+If the library is using something else, let us know which of these approaches works, and we can update this wiki to include it.
 
 ### Using worker threads
 
