@@ -39,6 +39,7 @@ module.exports = {
 }
 ```
 You can use any glob pattern to define files to be copied.  
+All files will be copied to the root folder of the package, which is the same folder where the packaged main script is in. Make sure that there are no name conflicts when copying files from different folders.  
 Make sure you don't copy files you don't need, as these files will be included in the installation for all users of Companion.
 
 
