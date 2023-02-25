@@ -77,6 +77,19 @@ This isn't the most efficient solution, as it still results in a lot of files on
 
 If the library is using something else, let us know which of these approaches works, and we can update this wiki to include it.
 
+### Using extra plugins
+
+Sometimes the standard webpack functionality is not enough to produce working modules for the node runtime, but there is a [webpack plugin](https://webpack.js.org/plugins/) which tackles your problem.
+
+You can include additional plugins by adding something like the following to your `build-config.cjs`:
+```js
+module.exports = {
+  plugins: [
+    new webpack.ProgressPlugin(),
+  ],
+}
+```
+
 ### Using worker threads
 
 Worker threads need their own entrypoints, and so need their own built file to execute.
