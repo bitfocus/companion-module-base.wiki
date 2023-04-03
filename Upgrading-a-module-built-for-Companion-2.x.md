@@ -420,9 +420,9 @@ Inside of init, you are free to do things as you wish. But make sure that any me
 
 Tip: if you do a `this.checkFeedbacks()` inside of `init()`, you can remove that line
 
-The method `config_fields` should be renamed to `getConfigFields`.
-The method `updatedConfig` should be renamed to `configUpdated`, it too is expected to return a Promise and should also be marked as async.
-The method `destroy` is expected to return a Promise and should also be marked as async.
+The method `config_fields` should be renamed to `getConfigFields`.  
+The method `updateConfig` should be renamed to `configUpdated`, it too is expected to return a Promise and should also be marked as async.  
+The method `destroy` is expected to return a Promise and should also be marked as async.  
 
 If you have a method called `action` or `feedback` still, make sure it has been migrated fully in the earlier steps, then remove it as it will no longer be called.
 
