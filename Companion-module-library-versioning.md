@@ -37,7 +37,7 @@ The version of this library determines the versions of Companion your module can
 
 Note: Some of the following is not yet relevant, but will be once Companion 3.1 is in development.
 
-The idea is that a module written for Companion 3.0 will be using 1.0 of this library. And a module writen for Companion 3.1 will be using 1.1 of this library. The module written for Companion 3.0 will also run in Companion 3.1, but the module written for Companion 3.1 will not work with Companion 3.0.
+The idea is that a module written for Companion 3.0 will be using 1.4.1 (or earlier, back to 1.0.0 is supported) of this library. And a module writen for Companion 3.1 will be using 1.8 (exact version to be determined nearer release) of this library. The module written for Companion 3.0 will also run in Companion 3.1, but the module written for Companion 3.1 will not work with Companion 3.0.
 
 We recommend targetting the previous stable release of Companion. This will allow users who have not yet updated Companion to use the latest version of your module.  
 Of course, you may wish to use newer if there are features that your module will benefit from.
