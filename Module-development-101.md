@@ -85,14 +85,14 @@ And if you want it in the log in the web interface, see [the log method](https:/
 
 ### Sharing your code
 
-Once you are getting near being done you need to ask the core developers in the #module-development group on ([Bitfocus Slack](https://join.slack.com/t/bitfocusio/shared_invite/zt-o1i0mohx-p_m5I7fUEUJ1BBu_KrDN2Q)) to create a repository for your module (mention brand and product).  
+Once you are getting near being done you need to ask the core developers in the #module-development group on ([Bitfocus Slack](https://bitfocus.io/api/slackinvite)) to create a repository for your module (mention brand and product).  
 You don't need to wait for it to be created to continue, but you will before your module can be included in the beta builds.
 Once it has been created, you should run this in a shell inside your module folder (adjusting the url to match your new github repository):
 
 1. `git remote add origin https://github.com/bitfocus/companion-module-mymanufacturer-myproduct.git`
 1. `git push origin HEAD:main`
 
-Once you're satisfied that your module works and you've tested it, you're at a point that the core developers must decide if its time to include this module in the companion core. Ask us on slack ([Bitfocus Slack](https://join.slack.com/t/bitfocusio/shared_invite/zt-o1i0mohx-p_m5I7fUEUJ1BBu_KrDN2Q)), and once we decide to add it, you should give it a test in the beta builds to make sure it is all still working.
+Once you're satisfied that your module works and you've tested it, you're at a point that the core developers must decide if its time to include this module in the companion core. Ask us on slack ([Bitfocus Slack](https://bitfocus.io/api/slackinvite)), and once we decide to add it, you should give it a test in the beta builds to make sure it is all still working.
 
 If you want to change something in the module after this, you need to do your changes, commit it to the repository and ask again in slack for the updates to be included.
 
@@ -102,4 +102,4 @@ In any case, your module should be tested throughout at different stages of its 
 You should check the compatibility to the Companion core, especially to different versions of the configuration fields. Some users may not have used Companion in a long time and their configuration file might look different then what you expect.  
 And last but not least you should check **all** your actions with **all** the options and feedbacks and whatever with the real device (as much as possible). Most bugs we find are typos, which would have easily been detected be complete testing. Also please don't rely on simulations where possible, often the real device reacts differently than the simulator.
 
-Questions? Reach out on [SLACK](https://join.slack.com/t/bitfocusio/shared_invite/zt-o1i0mohx-p_m5I7fUEUJ1BBu_KrDN2Q)! :)
+Questions? Reach out on [SLACK](https://bitfocus.io/api/slackinvite)! :)
