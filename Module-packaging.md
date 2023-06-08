@@ -26,6 +26,10 @@ Be careful when using these, as changing these are advanced features that can ca
 
 To start off, create a file `build-config.cjs` in your module folder, with the contents `module.exports = {}`. Each of these customisation sections will add some data to this file.
 
+### Changing `__dirname`
+
+Webpack has a few options for how `__dirname` behaves in packaged code. By default it gets replaced with `/` which makes everything relative to the bundled main file. Alternatively, you can set `useOriginalStructureDirname: true` and the original paths will be preserved.
+
 ### Including extra data files
 
 Sometimes it can be useful to store some extra data as text files, or other formats on disk. Once your module is packaged, it wont have access to any files, from the repository unless they are javascript which gets included in the bundle or the files are explicitly copied. You will need to do this to allow any `fs.readFile()` or similar calls to work.
@@ -63,7 +67,10 @@ module.exports = {
 }
 ```
 
-If the library is using `node-gyp-build`, then the easiest solution is to mark the dependency as an external:
+If the library is using `node-gyp-build`, then there are a couple of options.  
+The preferred method is to set `useOriginalStructureDirname: true` in `build-config.cjs`. This changes the value of `__dirname` in your built module, and allows `node-gyp-build` to find its prebuilds.  
+
+If you are not able to use `useOriginalStructureDirname: true`, then you can instead mark the dependency as an external:
 ```js
 module.exports = {
 	externals: [
