@@ -341,7 +341,7 @@ Tip: Make sure you don't change the id fields, or it won't track the changes!
 
 The config object is the same as you receive in the module, and is the same as before.
 
-You can check the structure of the action and feedback objects [here](https://github.com/bitfocus/companion-module-base/blob/main/src/module-api/upgrade.ts). This is harder to document the changes, and upgrade scripts are not that widely used.
+The action and feedback objects have a similar shape to how they are provided to their callbacks. You can see more about the exact structure of the objects [here](https://github.com/bitfocus/companion-module-base/blob/main/src/module-api/upgrade.ts). This is harder to document the changes, and upgrade scripts are not that widely used.
 
 Finally, these are no longer provided via the static method. They will be passed into a function call later described later on. We suggest making them an array outside of the class that can be used later on.
 
