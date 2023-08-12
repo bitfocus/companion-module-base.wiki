@@ -28,7 +28,7 @@ and in your `companion/manifest.json`:
 
 These two structures are linked by the common id, in the future this will allow us to automate device discovery further.
 
-In the UI, this field will look like:
+In the UI, this field will look like:  
 ![image](https://github.com/bitfocus/companion-module-base/assets/1327476/a67b2201-648c-48bb-b0d2-00f3ad2e7db2)
 
 The 'Manual' option is always shown, and must be handled to allow users to manually specify an address for environments where Bonjour does not work.  
