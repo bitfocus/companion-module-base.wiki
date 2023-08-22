@@ -97,6 +97,20 @@ module.exports = {
 }
 ```
 
+### Disabling minification
+
+Some libraries can break when minified, if they are relying on names of objects in a way that webpack doesn't expect. This can lead to cryptic runtime errors.
+
+You can disable minification (module-tools >=v1.4) with:
+
+```js
+module.exports = {
+	disableMinifier: true,
+}
+```
+
+Alternatively, if you are having issues with error reports from users that have unreadable stack traces due to this minification, it can be disabled. We would prefer it to remain on for all modules to avoid bloating the install size (it can triple the size of a module), we do not mind modules enabling if it they have a reason to.
+
 ### Using worker threads
 
 Worker threads need their own entrypoints, and so need their own built file to execute.
