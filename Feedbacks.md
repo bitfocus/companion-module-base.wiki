@@ -71,6 +71,8 @@ Prior to Companion 2.2, it was only possible to write the `advanced` type of fee
 
 It is possible to [Migrating legacy to boolean feedbacks](Migrating-legacy-to-boolean-feedbacks).
 
+Since Companion 3.1, Companion provides builtin support for 'inverting' feedbacks. This is done for boolean feedbacks without any changes needed in the modules. Since `@companion-module/base#v1.5.0` it is possible to disable this behaviour for each feedback, and to access these inversion values in upgrade scripts.
+
 ### Using variables
 
 As of `@companion-module/base#v1.1.0`, it is now possible to use `parseVariablesInString` in feedbacks.
