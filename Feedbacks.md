@@ -75,7 +75,7 @@ It is possible to [Migrating legacy to boolean feedbacks](Migrating-legacy-to-bo
 #### Inverting boolean feedbacks
 Since Companion 3.1, Companion provides builtin support for 'inverting' feedbacks. This is done for boolean feedbacks without any changes needed in the modules. Since `@companion-module/base#v1.5.0` it is possible to disable this behaviour for each feedback, and to access these inversion values in upgrade scripts.  
 You can disable this behaviour by setting `showInvert: false` on a feedback. When changing this, you will need to update the definition and presets yourself, you must make sure to add an upgrade script too to avoid breaking existing configs.  
-A helper function (`CreateUseBuiltinInvertForFeedbacksUpgradeScript`) is provided to generate an upgrade script for your module to convert an existing invert checkbox to the builtin system. It expects a parameter describe the feedbacks to process, and the name of the invert checkbox being replacedsssssssssssssssssssssssssssssssssssssssssssssssss:
+A helper function (`CreateUseBuiltinInvertForFeedbacksUpgradeScript`) is provided to generate an upgrade script for your module to convert an existing invert checkbox to the builtin system. It expects a parameter describe the feedbacks to process, and the name of the invert checkbox being replaced:
 ```
 CreateUseBuiltinInvertForFeedbacksUpgradeScript({
   myfeedback: 'invert',
