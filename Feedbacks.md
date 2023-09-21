@@ -39,9 +39,9 @@ The minimum you need to define for a boolean feedback is as follows:
   }],
   callback: (feedback) => {
     // This callback will be called whenever companion wants to check if this feedback is 'active' and should affect the button style
-    if (self.some_device_state.source == options.source) {
-			return true
-		} else {
+    if (self.some_device_state.source == feedback.options.source) {
+      return true
+    } else {
       return false
     }
   }
@@ -88,6 +88,29 @@ CreateUseBuiltinInvertForFeedbacksUpgradeScript({
 As of `@companion-module/base#v1.1.0`, it is now possible to use `parseVariablesInString` in feedbacks.
 
 This is achieved with the `parseVariablesInString` on the context parameter of the feedback callback. This method is provided so that Companion can track what variables your feedback used during the execution of the `callback`, which lets it be rechecked when those variables change. If you use `parseVariablesInString` off the `InstanceBase` class instead, your feedback will **not** be rechecked when variables change.
+
+```js
+{
+  type: 'boolean',
+  name: 'My first feedback',
+  defaultStyle: {
+    bgcolor: combineRgb(255, 0, 0),
+    color: combineRgb(0, 0, 0),
+  },
+  options: [{
+    type: 'text',
+    label: 'text'
+    id: 'text',
+    default: '',
+    useVariables: true
+  }],
+  callback: async (feedback, context) => {
+    // Note: make sure to use `parseVariablesInString` from `context`. That lets Companion know what feedback the call was for
+    const text = await context.parseVariablesInString(feedback.options.text)
+    return text === 'OK'
+  }
+}
+```
 
 ### Further Reading
 
