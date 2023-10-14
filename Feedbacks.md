@@ -51,6 +51,8 @@ The minimum you need to define for a boolean feedback is as follows:
 The function on callback is what gets executed when the feedback is executed. It used to be possible to define this elsewhere, but that is no longer the case.
 You can see a description of the `feedback` object passed into the callback in the documentation. For [boolean feedbacks](https://bitfocus.github.io/companion-module-base/interfaces/CompanionFeedbackBooleanEvent.html), or for [advanced feedbacks](https://bitfocus.github.io/companion-module-base/interfaces/CompanionFeedbackAdvancedEvent.html). Make sure to not use any of the deprecated properties, they will be removed without warning!
 
+You should tell Companion to call the callback for your feedback whenever the result is expected to change by calling `this.checkFeedbacks('your-feedback-id', 'another-feedback')`. You can do this even more granularly if making use of the [subscribe & unsubscribe flow](Subscribe-unsubscribe-flow)
+
 As of `@companion-module/base#v1.1.0`, feedback callbacks can now be async or return a promise.
 
 There are more properties available, which are described in full in the documentation. For [boolean feedbacks](https://bitfocus.github.io/companion-module-base/interfaces/CompanionBooleanFeedbackDefinition.html), or for [advanced feedbacks](https://bitfocus.github.io/companion-module-base/interfaces/CompanionAdvancedFeedbackDefinition.html)
