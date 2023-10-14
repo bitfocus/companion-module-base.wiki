@@ -5,7 +5,7 @@
 - [[Git crashcourse]]
 - [[Upgrading a module built for Companion 2.x]]
 - [[Companion module library versioning]]
-- [[Releasing-your-module]]
+- [[Releasing your module]]
 
 ---
 
@@ -43,6 +43,7 @@
 - [[OAuth]]
 - [[Bonjour device discovery]]
 
+- [[Renaming your module]]
 - [[Testing a custom version of @companion module base]]
 - [[Setting custom variables]]
 
