@@ -5,6 +5,7 @@
 - [[Git crashcourse]]
 - [[Upgrading a module built for Companion 2.x]]
 - [[Companion module library versioning]]
+- [[Releasing-your-module]]
 
 ---
 
