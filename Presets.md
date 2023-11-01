@@ -45,7 +45,7 @@ There is [generated documentation](https://bitfocus.github.io/companion-module-b
 
 In addition to the minimal example shown above there are more properties that can be set.
 
-You can see the full list of values that can be set and their valid values in the `style` object [here](https://bitfocus.github.io/companion-module-base/types/CompanionButtonStyleProps.html)
+You can see the full list of values that can be set and their valid values in the `style` object [here](https://bitfocus.github.io/companion-module-base/interfaces/CompanionButtonStyleProps.html)
 
 Additionally, there are some behaviour options that can be set in the `options` object [described here](https://bitfocus.github.io/companion-module-base/interfaces/CompanionButtonPresetOptions.html)
 
