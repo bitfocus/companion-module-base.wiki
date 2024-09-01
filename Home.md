@@ -42,9 +42,9 @@ You can download and install a recent version from [the website](https://bitfocu
 
 ### 4) Clone the module
 
-Create a `companion-module-dev` folder somewhere on your computer. You can call it whatever you like.  
-If you are working on an existing module, clone it inside this folder using your prefered git tool.  
-If you are making a new module, then clone the boilerplate to an appropriately named folder inside of `companion-module-dev`
+* Create a `companion-module-dev` folder somewhere on your computer. You can call it whatever you like.  
+* If you are working on an existing module, clone it inside this folder using your prefered git tool.  
+* If you are making a new module, then clone the template module, available in [Javascript](https://github.com/bitfocus/companion-module-template-js) or [TypeScript](https://github.com/bitfocus/companion-module-template-ts), to an appropriately named folder inside of `companion-module-dev`
 
 ### 5) Launch and setup Companion
 
