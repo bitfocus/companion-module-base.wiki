@@ -1,6 +1,7 @@
 So, you want to develop a module for Companion? Welcome!
 This wiki describes what you need to know and do to make a beautiful module being able to control your favorite gear with Companion.
 
+
 ## Prerequisites
 
 As of Companion 3.0, you no longer need a full development environment to make modules. You only need a full environment if you wish to edit the code at the core of Companion. You do however still need some developer tools
