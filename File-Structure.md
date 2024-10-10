@@ -1,4 +1,4 @@
-When creating a new module, we recommend either using [the template](https://github.com/bitfocus/companion-module-template) or one of our recommended reference modules:
+When creating a new module, we recommend either using one of the templates, available as [JavaScript](https://github.com/bitfocus/companion-module-template) or [TypeScript](https://github.com/bitfocus/companion-module-template-ts), or one of our recommended reference modules:
 
 - [generic-osc](https://github.com/bitfocus/companion-module-generic-osc)
 - [homeassistant-server](https://github.com/bitfocus/companion-module-homeassistant-server)
