@@ -47,7 +47,7 @@ A full manifest definition is:
 - `shortname` ???
 - `description` ???
 - `manufacturer` ???
-- `products` An array of strings with the names of the products supported by your module. Often there is only a single product or sometimes the name of a series of products is better known than the products itself, then it is also good to give the series name. Your module will be listed with eaych of this products individually.
+- `products` An array of strings with the names of the products supported by your module. Often there is only a single product or sometimes the name of a series of products is better known than the products itself, then it is also good to give the series name. Your module will be listed with all associated product names.
 - `keywords` Keywords to allow users to more easily find your module by searching, please do not repeat the manufacturer or product names here.
 - `version` Version of your module. This should be left as `0.0.0`, the build process populates with the value in your `package.json`
 - `license` License of your module code. This needs to be something MIT compatible to be allowed to be distributed with the official builds
@@ -59,7 +59,7 @@ A full manifest definition is:
 
 The runtime block is defined as:
 
-- `type` This must be `node18`. In the future this will allow you to choose the version of nodejs, or allow for other languages to be used.
+- `type` This can be either `node18` or `node22`, depending on the required version of Node.js. In the future this may allow for other languages to be used.
 - `api` This must be `nodejs-ipc`. It defines the protocol used between your module and Companion. In the future more options will be possible, to allow for other languages.
 - `apiVersion` This should be left as `0.0.0`, the build process populates with the correct value
 - `entrypoint` The main javascript file for your module. This is what companion will execute to start your module.
