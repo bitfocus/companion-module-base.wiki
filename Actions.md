@@ -30,7 +30,7 @@ The minimum you need to define for an actions is as follows:
 }
 ```
 
-The function on callback is what gets executed when the action is executed. It used to be possible to define this elsewhere, but that is no longer the case.
+The function on callback is what gets executed when the action is executed. It used to be possible to define this elsewhere, but that is no longer the case. Callback can be implemented async or sync. As of Companion 3.5 users have the possibility to run actions in sequence, that means the next action is started after the previous has finished. You have to make sure that your callback function does not return before the task of the action is done or enventually did fail. This is especially important in possibly longer running actions, that need to get some information from networked devices.  
 You can see a description of the `action` object passed into the callback in [the documentation](https://bitfocus.github.io/companion-module-base/interfaces/CompanionActionEvent.html). Make sure to not use any of the deprecated properties, they will be removed without warning!
 
 There are more properties available, which are described in full in [the documentation](https://bitfocus.github.io/companion-module-base/interfaces/CompanionActionDefinition.html)
