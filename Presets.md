@@ -58,9 +58,50 @@ You can make a latching button by defining a second step which does something di
 
 You can add as many steps as you like, and build a button which runs through a whole cue list by simply pressing it. There are internal actions that which a user can use to change the step manually.
 
-Tip: You can build a preset for a rotary encoder by setting `options: { rotaryActions: true }`, and defining `rotate_left` and `rotate_right` actions on each step of your button.
+Tip: You can build a preset for a rotary encoder by setting `options: { rotaryActions: true }`, and defining `rotate_left` and `rotate_right` actions on each step of your button:
+```ts
+steps: [
+  {
+    down: [],
+    up: [],
+     rotate_left: [
+      {
+        actionId: 'my-action',
+        options: { },
+      },
+    ],
+    rotate_right: [
+      {
+        actionId: 'my-action',
+        options: { },
+      },
+    ],
+  },
+],
+```
+
+To define a duration group with a specific delay, you can set additional values inside a step with the delay in milliseconds as the key. This should contain the same structure as the `up` and `down` lists. See the example below as a reference:
+```ts
+steps: [
+  {
+    down: [],
+    up: [],
+    // Duration group that gets executed 2s after button release
+    2000: {
+      // Execute the actions after 2s while the button is held or only after it is released
+      options: { runWhileHeld: true },
+      actions: [{
+        actionId: 'my-action',
+        options: { },
+      }],
+    },
+  },
+],
+```
 
 Each action inside of the `steps` property can also have a `delay` property specified (in milliseconds).
+
+
 
 ### Feedbacks
 
