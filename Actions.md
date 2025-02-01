@@ -30,8 +30,40 @@ The minimum you need to define for an actions is as follows:
 }
 ```
 
-The function on callback is what gets executed when the action is executed. It used to be possible to define this elsewhere, but that is no longer the case. Callback can be implemented async or sync. As of Companion 3.5 users have the possibility to run actions in sequence, that means the next action is started after the previous has finished. You have to make sure that your callback function does not return before the task of the action is done or enventually did fail. This is especially important in possibly longer running actions, that need to get some information from networked devices.  
-You can see a description of the `action` object passed into the callback in [the documentation](https://bitfocus.github.io/companion-module-base/interfaces/CompanionActionEvent.html). Make sure to not use any of the deprecated properties, they will be removed without warning!
+The callback function is called when the action is executed.  Callback functions may either execute synchronously and return `undefined`, or asynchronously and return a promise that resolves `undefined` (including by directly returning in an `async` function).
+
+Before Companion 3.5, when a series of actions was executed, each action's callback would be called in sequence, with no delay between actions (unless an action was defined with a relative or absolute delay) and no waiting for asynchronous callback functions' returned promises to resolve or reject.  From Companion 3.5 onward, actions may be defined to run **in sequence** -- waiting for the promise returned by an asynchronous callback function to resolve before continuing.  If you want your action to support delaying subsequent actions until completed, you must write your callback to not resolve the promise it returns until the action has completed.  For example:
+
+```js
+const actions = [
+    // This action will begin to make a http request and subsequent sequential actions
+    // will execute before the request is finished.
+    {
+        name: 'Ping Google',
+        options: [],
+        callback: (action) => {
+            fetch("https://google.com/").then(() => {
+                console.log("request complete");
+            }, () => {
+                console.log("request failed");
+            })
+        }
+    },
+    // This action will begin to make a request and subsequent sequential actions
+    // won't execute until the request is finished.
+    {
+        name: 'Ping Google and Delay',
+        options: [],
+        callback: async (action) => {
+            return fetch("https://google.com/").then(() => {
+                console.log("request complete");
+            }, () => {
+                console.log("request failed");
+            })
+        }
+    },
+]
+```
 
 There are more properties available, which are described in full in [the documentation](https://bitfocus.github.io/companion-module-base/interfaces/CompanionActionDefinition.html)
 
