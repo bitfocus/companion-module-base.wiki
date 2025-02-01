@@ -39,7 +39,7 @@ const actions = [
     // This action will begin to make a http request and subsequent sequential actions
     // will execute before the request is finished.
     {
-        name: 'Ping Google',
+        name: 'Fetch Google',
         options: [],
         callback: (action) => {
             fetch("https://google.com/").then(() => {
@@ -52,7 +52,7 @@ const actions = [
     // This action will begin to make a request and subsequent sequential actions
     // won't execute until the request is finished.
     {
-        name: 'Ping Google and Delay',
+        name: 'Fetch Google and wait',
         options: [],
         callback: async (action) => {
             return fetch("https://google.com/").then(() => {
