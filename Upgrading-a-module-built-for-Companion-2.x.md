@@ -23,7 +23,7 @@ You can now clone or move or existing clone into the folder you specified for de
 
 While developing, you can view a log for an instance in the ui. This will show all messages written with `this.log()`, `this.updateStatus()` and anything written to the console. Some of this is omitted from other logs, this is the best place to see output from your module while it is running.
 
-![Connection debu glo](images/connection-debug-log-button.png)
+![Connection debug log](images/connection-debug-log-button.png)
 
 #### 1) Add new dependencies
 
@@ -422,7 +422,7 @@ Tip: if you do a `this.checkFeedbacks()` inside of `init()`, you can remove that
 
 The method `config_fields` should be renamed to `getConfigFields`.  
 The method `updateConfig` should be renamed to `configUpdated`, it too is expected to return a Promise and should also be marked as async.  
-The method `destroy` is expected to return a Promise and should also be marked as async.  
+The method `destroy` is expected to return a Promise and should also be marked as async.
 
 If you have a method called `action` or `feedback` still, make sure it has been migrated fully in the earlier steps, then remove it as it will no longer be called.
 

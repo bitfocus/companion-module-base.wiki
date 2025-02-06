@@ -14,6 +14,7 @@
 - [[File Structure]]
 - [[manifest.json]]
 - [[Logging]]
+- [[Module debugging]]
 - [[Module packaging]]
 - [[Actions]]
 - [[Feedbacks]]
@@ -46,14 +47,3 @@
 - [[Renaming your module]]
 - [[Testing a custom version of @companion module base]]
 - [[Setting custom variables]]
-
-
-
-
-
-
-
-
-
-
-
