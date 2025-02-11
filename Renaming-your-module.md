@@ -1,4 +1,11 @@
 
+## This process needs a rework
+
+Due to some technical changes on the module inclusion process, this flow may not be possible anymore. We need to review it and reconsider what is possible and allowed
+
+------
+
+
 1. Make sure you are happy for any changes in the main branch of the module to be included into beta builds of Companion
 
 2. Ask in the module-development slack for approval on the new name  
