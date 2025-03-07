@@ -37,9 +37,9 @@ handleHttpRequest(request: CompanionHTTPRequest): CompanionHTTPResponse | Promis
 | body? | string |
 
 ### JSON Response Example
-```js
+```ts
 handleHttpRequest(request: CompanionHTTPRequest): CompanionHTTPResponse | Promise<CompanionHTTPResponse> {
-  const endpoint = request.path.replace('/', '').toLowerCase()
+  const endpoint = request.path.replace('/', '').toLowerCase();
 
   // Requests to the `/instance/INSTANCE NAME/data` endpoint returns data as a JSON response
   const dataResponse = () => {
@@ -54,7 +54,7 @@ handleHttpRequest(request: CompanionHTTPRequest): CompanionHTTPResponse | Promis
         'Content-Type': 'application/json',
       },
     }
-  }
+  };
 
   // Requests to the `/instance/INSTANCE NAME/config` endpoint returns current config as a JSON response
   const configResponse = () => {
@@ -65,7 +65,7 @@ handleHttpRequest(request: CompanionHTTPRequest): CompanionHTTPResponse | Promis
         'Content-Type': 'application/json',
       },
     }
-  }
+  };
 
   if (request.method === 'GET') {
     if (endpoint === 'data') return dataResponse()
@@ -81,21 +81,21 @@ handleHttpRequest(request: CompanionHTTPRequest): CompanionHTTPResponse | Promis
 
 
 ### HTML Response Example
-```js
+```ts
 import fs from 'fs'
-...
+
 
 handleHttpRequest(request: CompanionHTTPRequest): CompanionHTTPResponse | Promise<CompanionHTTPResponse> {
-  const endpoint = request.path.replace('/', '').toLowerCase()
+  const endpoint = request.path.replace('/', '').toLowerCase();
 
   // If a request is to `/instance/INSTANCE NAME/` respond with the index.html, otherwise load whatever file is being requested.
   // In production it is HIGHLY recommended to pre-loading the files to be served and responding with only those specific files rather than a wildcard
   if (request.method === 'GET') {
-    const filePath = endpoint === '' ? './html/index.html' : `./html/${endpoint}`
+    const filePath = endpoint === '' ? './html/index.html' : `./html/${endpoint}`;
 
     // While here the files being returned are static files stored with the module,
     // it is entirely possible to dynamically generate a HTML response, much like the JSON example previously
-    const exists = fs.existsSync(filePath)
+    const exists = fs.existsSync(filePath);
 
     if (!exists) {
       return {
