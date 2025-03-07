@@ -23,6 +23,7 @@
 - [[Module configuration]]
 - [[Upgrade scripts]]
 - [[Variables]]
+- [[HTTP Handler]]
 
 ---
 
