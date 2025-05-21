@@ -12,14 +12,14 @@ You can then clone this version into your `companion-module-dev` folder.
 
 ### Creating a new module
 
-With over 250 published modules, often you'll want to use another module's code as your base. First you'll need to create a directory to develop your module.
+With over 500 published modules, often you'll want to use another module's code as your base. First you'll need to create a directory to develop your module.
 
-Before you start, make sure there isn't already a module for the same device [here](https://github.com/bitfocus). Perhaps there is one that is for a similar device which uses the same protocol?
+Before you start, make sure there isn't already a module for the same device [here](https://developer.bitfocus.io/modules/companion-connection/discover). Perhaps there is one that is for a similar device which uses the same protocol?
 
 Make a directory `companion-module-mymanufacturer-myproduct` inside your `companion-module-dev`. We follow a `mymanufacturer-myproduct` naming scheme, try to think of what is most appropriate for your device.  
 Are there other similar device by the manufacturer that use the same protocol that the module could support later on? If so try and name it to more easily allow for that.
 
-You now need to decide if you want to start from scratch, or start with the code from another module. Github provides a `download as zip` option, so you can download either the [template](https://github.com/bitfocus/companion-module-template) or another module (the [generic](https://github.com/bitfocus?q=generic&type=source&language=&sort=) modules are often a good starting point). Extract the zip to the folder you created.
+You now need to decide if you want to start from scratch, or start with the code from another module. Github provides a `download as zip` option, so you can download either the [template](https://github.com/bitfocus/companion-module-template-js) or another module (the [generic](https://github.com/bitfocus?q=generic&type=source&language=&sort=) modules are often a good starting point). Extract the zip to the folder you created.
 
 Note: By using another module as a base, you could inherit some subtle misconfigurations or deviations they have made from our recommendations. The guide should still make sense, but may not be a perfect match.
 
