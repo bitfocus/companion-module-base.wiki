@@ -12,4 +12,4 @@ The process for releasing your module is almost identical whether it is the firs
     - Locally, you can create and push a git tag
 
 4. Submit the new version in the [developer portal](https://developer.bitfocus.io/).
-  - Look out for feedback on the change, some changes may be required before it can be included
+     - Look out for feedback on the change, some changes may be required before it can be included
