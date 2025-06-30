@@ -11,5 +11,5 @@ The process for releasing your module is almost identical whether it is the firs
     - On GitHub, in the release tab you can create a new release
     - Locally, you can create and push a git tag
 
-4. Send a message in the `#module-development` slack channel with a link to the release or repository and the tag name, asking for it to be included.
-    - Depending on how big the change is and who includes it, you may get some feedback on your code here 
+4. Submit the new version in the [developer portal](https://developer.bitfocus.io/).
+  - Look out for feedback on the change, some changes may be required before it can be included
