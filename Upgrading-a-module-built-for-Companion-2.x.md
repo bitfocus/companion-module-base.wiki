@@ -33,6 +33,12 @@ You can add these to your module by running `yarn add @companion-module/base -T`
 
 Note: We recommend `@companion-module/base` to be installed as `~1.4` rather than `^1.4.1` as the version of this will dictate the versions of companion your module is compatible with. Read the documentation on module versioning if you want more details.
 
+Add a new file (if not exist already) : `.yarnrc.yml` and put the following code in:
+
+```
+nodeLinker: node-modules
+```
+
 You should also add the following to your `.gitignore` file:
 
 ```
