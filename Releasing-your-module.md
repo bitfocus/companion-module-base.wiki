@@ -1,15 +1,27 @@
-The process for releasing your module is almost identical whether it is the first release or an update.
+When a new version of your module module has been tested and is ready for distribution, use the following guide to submit it for review:
 
-1. Update the `package.json` version field to an appropriate increase.  
-  There is some guidance on the numbering [here](https://github.com/bitfocus/companion/wiki/Versioning#version-of-modules).  
-  By following this versioning scheme, it helps us know what is safe to include in patch releases of Companion, which can be done much more quickly than feature releases. 
+1. **Update `package.json` version**  
+   - Use the `major.minor.patch` format (e.g., `1.2.3`).
+   - Refer to the [Versioning of Modules guide](https://github.com/bitfocus/companion/wiki/Versioning#version-of-modules) for details. 
 
-2. Optionally, update the `companion/manifest.json` version field to the same number.  
-  We do not require this, the build process auto-populates this field and a few others for you.
+2. **(Optional) Update `companion/manifest.json` version**  
+   - This is not required; the build process will override this value with the version from the `package.json`.  
 
-3. Create a tag/release with the same version number. This can be done either by:
-    - On GitHub, in the release tab you can create a new release
-    - Locally, you can create and push a git tag
+3. **Create a Git tag**  
+   - Prefix the version number with `v` (e.g., `v1.2.3`).  
+   - You can create the tag by:  
+     - [Creating a release on GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release), or  
+     - [Creating a local tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging) and pushing it to the repository.  
 
-4. Submit the new version in the [developer portal](https://developer.bitfocus.io/).
-     - Look out for feedback on the change, some changes may be required before it can be included
+4. **Submit the new version in the [Bitfocus Developer Portal](https://developer.bitfocus.io/)** (login with GitHub).
+   - In the sidebar, go to **My Connections** and select the module.  
+   - Click **Submit Version** (bottom of page).  
+   - Choose the Git Tag to submit.  
+   - (Optional) Check **Is Prerelease** if this is a beta release.  
+   - Click **Submit** to send for review. The version status should show "Pending" after this.
+
+**Notes about the review process:**
+   - Only versions submitted to the developer portal will be reviewed.  
+   - Reviews are done by volunteers, so review time depends on member availability and the complexity of code changes to be reviewed.  
+   - If adjustments are needed, you'll receive feedback through the developer portal.  
+   - Once approved, the new version of the module becomes immediately available to download for users on Companion v4.0.0+.
