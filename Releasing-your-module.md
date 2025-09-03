@@ -1,4 +1,4 @@
-When a new version of your module module has been tested and is ready for distribution, use the following guide to submit it for review:
+When a new version of your module has been tested and is ready for distribution, use the following guide to submit it for review:
 
 1. **Update `package.json` version**  
    - Use the `major.minor.patch` format (e.g., `1.2.3`).
