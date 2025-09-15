@@ -1,3 +1,11 @@
+# First Release
+
+If this is the first release of your module, you will need to request the repository on [Slack](https://bfoc.us/ke7e9dqgaz). 
+
+Please post a message in the `#module-development` channel the includes your GitHub username and the desired name of your module in the `manufacturer-product` format.
+
+# Releasing a New Version
+
 When a new version of your module has been tested and is ready for distribution, use the following guide to submit it for review:
 
 1. **Update `package.json` version**  
