@@ -7,7 +7,7 @@ Sometimes once built there are issues that prevent them from running, so it is a
 
 ## Packaging locally & Testing it
 
-You can build your module into this format with `yarn companion-module-build --dev`. If this was successful, there should now be a `pkg` folder and a `pkg.tgz` file. These both contain the biult version of your module!  
+You can build your module into this format with `yarn companion-module-build --dev`. If this was successful, there should now be a `pkg` folder and a `pkg.tgz` file. These both contain the built version of your module!  
 If you create an empty file `DEBUG-PACKAGED` in your module folder, then companion will read the code from `pkg` instead. This will let you test it.  
 You probably don't need to do a very thorough test, as long as it starts and connects to your device and a couple of actions work it should be fine.
 
