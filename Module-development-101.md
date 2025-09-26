@@ -12,7 +12,7 @@ You can then clone this version into your `companion-module-dev` folder.
 
 ### Creating a new module
 
-With over 500 published modules, often you'll want to use another module's code as your base. First you'll need to create a directory to develop your module.
+With over 700 published modules, often you'll want to use another module's code as your base. First you'll need to create a directory to develop your module.
 
 Before you start, make sure there isn't already a module for the same device [here](https://developer.bitfocus.io/modules/companion-connection/discover). Perhaps there is one that is for a similar device which uses the same protocol?
 
@@ -85,16 +85,9 @@ And if you want it in the log in the web interface, see [the log method](https:/
 
 ### Sharing your code
 
-Once you are getting near being done you need to ask the core developers in the #module-development group on ([Bitfocus Slack](https://bfoc.us/uu1kmq6qs4)) to create a repository for your module (mention brand and product).  
-You don't need to wait for it to be created to continue, but you will before your module can be included in the beta builds.
-Once it has been created, you should run this in a shell inside your module folder (adjusting the url to match your new github repository):
+Once your module is tested and you are ready to release it publicly, please follow the guide for [releasing your module](https://github.com/bitfocus/companion-module-base/wiki/Releasing-your-module).
 
-1. `git remote add origin https://github.com/bitfocus/companion-module-mymanufacturer-myproduct.git`
-1. `git push origin HEAD:main`
-
-Once you're satisfied that your module works and you've tested it, you're at a point that the core developers must decide if its time to include this module in the companion core. Ask us on slack ([Bitfocus Slack](https://bfoc.us/uu1kmq6qs4)), and once we decide to add it, you should give it a test in the beta builds to make sure it is all still working.
-
-If you want to change something in the module after this, you need to do your changes, commit it to the repository and ask again in slack for the updates to be included.
+If your module it not intended for public release, or you want to share it locally for testing, you can also read the guide on [packaging your module](https://github.com/bitfocus/companion-module-base/wiki/Module-packaging).
 
 ### Testing
 
