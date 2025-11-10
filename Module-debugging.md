@@ -14,6 +14,28 @@ Sometimes it can be useful to attach a debugger to your module for some in depth
 
 If you create a file `DEBUG-INSPECT` in the root of your module folder, companion will launch your module with the remote debugging protocol enabled.
 
+VS Code users can set up F5 to initiate debugging as follows:
+
+1. Put a port number in DEBUG-INSPECT -- for this example, say it is 12345.
+
+2. Then put the following into `./.vscode/launch.json` (where the value of "port" matches the value in DEBUG-INSPECT).
+
+```json
+{
+    "configurations": [
+    {
+      "name": "Attach to Companion module",
+      "port": 12345,
+      "request": "attach",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "type": "node"
+    }
+    ]
+  }
+  ```
+
 You can use any compatible debugger such as the builtin vscode debugger, or chrome inspector to connect to this.
 
 By default it will pick and use a random port that will change each launch, you can specify a port number inside the `DEBUG-INSPECT` file to use a fixed port for debugging.
