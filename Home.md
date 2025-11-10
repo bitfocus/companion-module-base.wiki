@@ -57,7 +57,7 @@ You can download and install a recent version from [the website](https://bitfocu
 
 Once you have the companion launcher open, click the cog in the top right. In versions prior to v4.1 this will reveal a 'Developer modules path' field. Starting in v4.1 it will open up a settings window in which you can set the path. Set it to the `companion-module-dev` folder you created earlier.
 
-![Launcher window](images/launcher-developer-mode.png)
+![Launcher window](images/launcher-developer-mode-v4.png)
 
 Companion will load any modules it finds from that folder when starting, and will restart itself whenever a file inside that folder is changed.
 
