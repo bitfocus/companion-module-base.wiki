@@ -8,4 +8,4 @@ The fields you can use here are similar to the ones for actions and feedbacks, b
 You can see the list of field types [here](Input-Field-Types), the linked documentation states any limitations that apply when used for the configuration, or if they are not allowed.  
 Additionally, each field is required to have a `width` property. This should be a value 1-12.
 
-When your module is initialised, you will be provided a copy of the config, and any time the user changes the configuration, [`configUpdated()`](configUpdated) will be called.
+When your module is initialised, you will be provided a copy of the config, and any time the user changes the configuration, [`configUpdated()`](https://bitfocus.github.io/companion-module-base/classes/InstanceBase.html#configupdated) will be called.
